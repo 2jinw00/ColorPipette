@@ -1,4 +1,4 @@
-# 제목을 못 정했어요
+# SCMP
 ## 색상의 물리적 속성을 직관적 청각 신호로 변환하는 Sound-Color Mapping Protocol
 
 ---
