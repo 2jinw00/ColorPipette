@@ -650,21 +650,3 @@
 10. User Task Result
 11. Final Demo Video
 12. Final Presentation & Documentation
-
----
-
-# 핵심 일정 관리 원칙
-
-## 1. W05 전에는 sound design에 과도하게 시간을 쓰지 않는다.
-센서 값이 안정되지 않으면 이후 mapping 평가가 무의미해질 수 있다.
-
-## 2. W08 전에는 housing을 최종 고정하지 않는다.
-센서, LED, speaker, button layout이 바뀔 수 있으므로 enclosure는 integration 직전에 고정한다.
-
-## 3. W10까지 반드시 end-to-end prototype을 만든다.
-완성도와 관계없이 W10에는 전체 흐름이 동작해야 W11–W12를 테스트와 개선에 사용할 수 있다.
-
-## 4. W11에는 새로운 기능을 추가하지 않는다.
-이 시점부터는 검증과 오류 수정에 집중한다.
-
-## 5. W12의 목표는 “더 많은 기능”이 아니라 “안정적인 시연”이다.
