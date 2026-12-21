@@ -1,0 +1,72 @@
+{
+  "schema": "colorpipette.candidate-preset/1.0",
+  "id": "P20",
+  "status": "unvalidated_candidate",
+  "name": "Marimba / 1 octave / medium",
+  "instrument": {
+    "engine": "soundfont_required",
+    "gm_name": "Marimba",
+    "gm_program_0_based": 12,
+    "gm_program_1_based": 13,
+    "bank": 0,
+    "soundfont_file": null
+  },
+  "hue": {
+    "mapping": "linear_midi",
+    "base_midi": 60,
+    "octaves": 1,
+    "input_degrees": [
+      0,
+      360
+    ],
+    "wrap_360_to_0": true,
+    "quantize": false
+  },
+  "saturation": {
+    "mapping": "equal_power_tone_noise",
+    "noise_power_fraction": "1-S",
+    "noise": "seeded_white",
+    "seed": 20261106,
+    "achromatic_threshold": 0.02,
+    "achromatic_carrier_midi": 60
+  },
+  "lightness": {
+    "mapping": "lowpass_cutoff_relative_to_f0",
+    "profile": "medium",
+    "cutoff_min_f0_multiple": 1,
+    "cutoff_max_f0_multiple": 10,
+    "interpolation": "geometric",
+    "filter": "biquad_lowpass",
+    "Q": 0.70710678,
+    "max_cutoff_nyquist_fraction": 0.9,
+    "apply_to": "tone_and_noise_after_mix"
+  },
+  "playback": {
+    "duration_seconds": 1.6,
+    "fade_in_ms": 40,
+    "fade_out_ms": 80,
+    "reverb": false,
+    "chorus": false,
+    "post_filter_normalization": "RMS",
+    "target_rms_dbfs": -24,
+    "peak_ceiling_dbfs": -3,
+    "velocity": 90
+  },
+  "color": {
+    "space": "HSL",
+    "S_L_range": [
+      0,
+      1
+    ],
+    "canonicalize_black_white": true
+  },
+  "reference_hues_degrees": {
+    "red": 0,
+    "orange": 30,
+    "yellow": 60,
+    "green": 120,
+    "blue": 240,
+    "indigo": 270,
+    "violet": 300
+  }
+}

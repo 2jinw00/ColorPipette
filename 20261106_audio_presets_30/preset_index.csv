@@ -1,0 +1,31 @@
+﻿ID,Instrument,GM (1-based),Octaves,Brightness profile,Cutoff min / f0,Cutoff max / f0
+P01,Flute,74,1,gentle,2,6
+P02,Flute,74,1,medium,1,10
+P03,Flute,74,1,wide,0.5,16
+P04,Flute,74,2,gentle,2,6
+P05,Flute,74,2,medium,1,10
+P06,Flute,74,2,wide,0.5,16
+P07,Clarinet,72,1,gentle,2,6
+P08,Clarinet,72,1,medium,1,10
+P09,Clarinet,72,1,wide,0.5,16
+P10,Clarinet,72,2,gentle,2,6
+P11,Clarinet,72,2,medium,1,10
+P12,Clarinet,72,2,wide,0.5,16
+P13,Oboe,69,1,gentle,2,6
+P14,Oboe,69,1,medium,1,10
+P15,Oboe,69,1,wide,0.5,16
+P16,Oboe,69,2,gentle,2,6
+P17,Oboe,69,2,medium,1,10
+P18,Oboe,69,2,wide,0.5,16
+P19,Marimba,13,1,gentle,2,6
+P20,Marimba,13,1,medium,1,10
+P21,Marimba,13,1,wide,0.5,16
+P22,Marimba,13,2,gentle,2,6
+P23,Marimba,13,2,medium,1,10
+P24,Marimba,13,2,wide,0.5,16
+P25,Acoustic Grand Piano,1,1,gentle,2,6
+P26,Acoustic Grand Piano,1,1,medium,1,10
+P27,Acoustic Grand Piano,1,1,wide,0.5,16
+P28,Acoustic Grand Piano,1,2,gentle,2,6
+P29,Acoustic Grand Piano,1,2,medium,1,10
+P30,Acoustic Grand Piano,1,2,wide,0.5,16
