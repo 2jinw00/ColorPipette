@@ -27,7 +27,6 @@ HSL Studio에서 색상각은 음높이, 채도는 관악기와 숨소리의 비
 | 수업용 15색칩 활동 | [사용법](20261118_class_pilot_15/README_KO.txt) · [색칩 인쇄](20261118_class_pilot_15/ColorPipette_15_ColorChips_A4.pdf) · [음원 재생기](20261118_class_pilot_15/ColorPipette_Class_Audio_Player.html) |
 | 소리로 10개 색칩 정렬 | [웹 실험 v2](20261202_gradient_test_v2/index.html) · [실험 절차와 파일 형식](20261202_gradient_test_v2/README.md) · [자극표](20261202_gradient_test_v2/research/presets.csv) |
 | NE3 카메라의 연속음 시연 | [Live](20261209_ne3_live/NE3_1209_live.py) · [기준색 비교](20261209_ne3_reference/NE3_1209_reference.py) |
-| 발표 구성 살펴보기 | [콘티](20261220_storyboard.html) · [대본](20261220_presentation_script.pdf) · [포스터 도판](20261209_poster_figures) |
 
 ## 로컬 실행
 
