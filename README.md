@@ -6,6 +6,8 @@
 
 [날짜별 전체 목록](INDEX.md) · [원래 파일명과 정리 경로](FILES.csv) · [프로젝트 기획서](20260907_project_plan_ko.md) · [실험 설계와 예비 결과](20261209_poster_figures/experiment_and_findings.svg)
 
+최종 발표 영상 : https://youtu.be/Mtfy1TZnRLE
+
 ## 같은 파랑 두 개를 들어보기
 
 1. 저장소를 내려받고 [HSL Studio](20261127_hsl_studio.html)를 브라우저에서 엽니다. 기기 없이 시작할 수 있습니다.
