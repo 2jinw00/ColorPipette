@@ -1,0 +1,15 @@
+{
+  "body_height": 190,
+  "grip_width": 38,
+  "grip_depth": 34,
+  "wall": 2.4,
+  "sensor_width": 27,
+  "sensor_depth": 20,
+  "sensor_clearance": 0.6,
+  "slider_travel": 30,
+  "slider_center": 145,
+  "slider_slot_width": 5.8,
+  "seam_gap": 0.2,
+  "bolt_diameter": 2.8,
+  "nut_af": 5.25
+}

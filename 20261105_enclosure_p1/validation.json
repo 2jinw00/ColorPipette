@@ -1,0 +1,135 @@
+{
+  "01_front_shell": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 31004.9,
+    "bbox_mm": [
+      38.0,
+      17.75,
+      190.0
+    ],
+    "print_bbox_mm": [
+      38.0,
+      190.0,
+      17.75
+    ]
+  },
+  "02_rear_shell": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 33346.6,
+    "bbox_mm": [
+      38.0,
+      36.0,
+      190.0
+    ],
+    "print_bbox_mm": [
+      38.0,
+      190.0,
+      36.0
+    ]
+  },
+  "03_measure_plunger": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 2830.3,
+    "bbox_mm": [
+      22.0,
+      18.0,
+      22.9
+    ],
+    "print_bbox_mm": [
+      22.0,
+      18.0,
+      22.9
+    ]
+  },
+  "04_reference_button": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 218.4,
+    "bbox_mm": [
+      7.6,
+      7.0,
+      7.6
+    ],
+    "print_bbox_mm": [
+      7.6,
+      7.598,
+      7.0
+    ]
+  },
+  "05_slider_knob_fit_only": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 731.8,
+    "bbox_mm": [
+      12.0,
+      7.1,
+      10.0
+    ],
+    "print_bbox_mm": [
+      12.0,
+      10.0,
+      7.1
+    ]
+  },
+  "06_contact_gasket_TPU": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 414.7,
+    "bbox_mm": [
+      32.0,
+      26.0,
+      1.0
+    ],
+    "print_bbox_mm": [
+      32.0,
+      26.0,
+      1.0
+    ]
+  },
+  "07_sensor_retainer": {
+    "valid": true,
+    "solid_count": 1,
+    "closed": true,
+    "volume_mm3": 256.9,
+    "bbox_mm": [
+      27.1,
+      20.1,
+      1.2
+    ],
+    "print_bbox_mm": [
+      27.1,
+      20.1,
+      1.2
+    ]
+  },
+  "sensor_TCS34725_27x20": {
+    "shell_overlap_mm3": 0.0
+  },
+  "feather_52p3x22p7x7p2": {
+    "shell_overlap_mm3": 0.0
+  },
+  "battery_29x36x4p75": {
+    "shell_overlap_mm3": 0.0
+  },
+  "speaker_30x20x5": {
+    "shell_overlap_mm3": 0.0
+  },
+  "amplifier_bare_board": {
+    "shell_overlap_mm3": 0.0
+  },
+  "slide_pot_keepout": {
+    "shell_overlap_mm3": 0.0
+  },
+  "top_tact_switch_6x6": {
+    "shell_overlap_mm3": 0.0
+  }
+}

@@ -1,0 +1,11 @@
+Priority,Item,Example,Quantity,Electrical/Interface,Location,Notes
+P0,Microcontroller,Seeed Studio XIAO ESP32-S3,1,USB-C 5V / 3.3V GPIO,Handle,Use USB cable data-capable; no battery in Phase 1
+P0,Color sensor,Adafruit TCS34725 breakout genuine,1,3.3V VIN & 3.3V I2C,Tip,IR-filtered RGBC sensor + white LED; actual breakout size ~20x20 mm
+P0,Wire,4 jumpers plus optional Grove adapter,1 set,3.3V I2C shared ground,Inside,Use short wires; secure against stress
+P0,USB data cable,USB-C to computer,1,USB 5V + serial,Handle outlet,USB Serial for Phase 1
+P1,Push button,Momentary push-button normally open,1,D3(GP4) to GND / INPUT_PULLUP,Thumb grip,Press state streamed; browser not yet using pressed state
+P1,Enclosure,3D printed pipette body,1,N/A,Whole instrument,Serviceable 2-part shell; initial target not smaller than board
+P1,Diffuse tip shade,Opaque shroud ring,1,N/A,Sensor nose,Controls ambient lighting and working distance
+P2,Calibration targets,Black white and >=8 stable color targets,1 set,N/A,Lab,2-point scaling is not a full colorimetric calibration
+P2,Audio,Computer headphones,1,3.5 mm/USB,User,No speaker on pipette in Audio Only mode
+P3,Portable power,USB battery pack or Li-ion power path,optional,5V/USB,Handle,Not part of Phase 1; avoid bare-cell charging improvisation

@@ -1,0 +1,189 @@
+[
+  {
+    "a": "01_front_shell",
+    "b": "02_rear_shell",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "01_front_shell",
+    "b": "03_measure_plunger",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "01_front_shell",
+    "b": "04_reference_button",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "01_front_shell",
+    "b": "05_slider_knob_fit_only",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "01_front_shell",
+    "b": "06_contact_gasket_TPU",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "01_front_shell",
+    "b": "07_sensor_retainer",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "02_rear_shell",
+    "b": "03_measure_plunger",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "02_rear_shell",
+    "b": "04_reference_button",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "02_rear_shell",
+    "b": "05_slider_knob_fit_only",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "02_rear_shell",
+    "b": "06_contact_gasket_TPU",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "02_rear_shell",
+    "b": "07_sensor_retainer",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "03_measure_plunger",
+    "b": "04_reference_button",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "03_measure_plunger",
+    "b": "05_slider_knob_fit_only",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "03_measure_plunger",
+    "b": "06_contact_gasket_TPU",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "03_measure_plunger",
+    "b": "07_sensor_retainer",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "04_reference_button",
+    "b": "05_slider_knob_fit_only",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "04_reference_button",
+    "b": "06_contact_gasket_TPU",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "04_reference_button",
+    "b": "07_sensor_retainer",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "05_slider_knob_fit_only",
+    "b": "06_contact_gasket_TPU",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "05_slider_knob_fit_only",
+    "b": "07_sensor_retainer",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "06_contact_gasket_TPU",
+    "b": "07_sensor_retainer",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_at_0.6mm_travel",
+    "b": "01_front_shell",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_at_0.6mm_travel",
+    "b": "02_rear_shell",
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_side_insertion",
+    "b": "front_shell",
+    "y_offset_mm": -20,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "rear_shell_closing",
+    "b": "front_and_plunger",
+    "y_offset_mm": -20,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_side_insertion",
+    "b": "front_shell",
+    "y_offset_mm": -15,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "rear_shell_closing",
+    "b": "front_and_plunger",
+    "y_offset_mm": -15,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_side_insertion",
+    "b": "front_shell",
+    "y_offset_mm": -10,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "rear_shell_closing",
+    "b": "front_and_plunger",
+    "y_offset_mm": -10,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_side_insertion",
+    "b": "front_shell",
+    "y_offset_mm": -5,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "rear_shell_closing",
+    "b": "front_and_plunger",
+    "y_offset_mm": -5,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_side_insertion",
+    "b": "front_shell",
+    "y_offset_mm": -2,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "rear_shell_closing",
+    "b": "front_and_plunger",
+    "y_offset_mm": -2,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "plunger_side_insertion",
+    "b": "front_shell",
+    "y_offset_mm": 0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "a": "rear_shell_closing",
+    "b": "front_and_plunger",
+    "y_offset_mm": 0,
+    "overlap_mm3": 0.0
+  }
+]

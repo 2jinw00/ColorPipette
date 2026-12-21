@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Color Pipette v5.0 | Audio Only</title><link rel="stylesheet" href="./style.css"/></head>
+<body><main><header><span class="eyebrow">COLOR PIPETTE / ENGINEERING PROTOTYPE</span><h1>v5.0 — Named Color → Audio</h1>
+<p>비등간격 Hue 기준점 · 연속 음색 혼합 · 채도 노이즈 · 밝기 피치</p></header>
+<div class="layout"><section class="card"><h2>Color input</h2><div id="swatch" aria-label="현재 색상" class="swatch"></div>
+<div class="meta"><strong id="hex">#FF0000</strong><span>입력: <span id="source">Manual</span></span></div>
+<label>Hue <output id="hv">0°</output></label><input id="h" type="range" min="0" max="359.9" step="0.1" value="0"/>
+<label>Saturation <output id="sv">100%</output></label><input id="s" type="range" min="0" max="100" step="1" value="100"/>
+<label>Lightness <output id="lv">50%</output></label><input id="l" type="range" min="0" max="100" step="1" value="50"/>
+<h3>Named-color anchors</h3><div id="presets" class="pills"></div>
+<button id="toggle" class="secondary">색상 미리보기 숨기기 / 보이기</button></section>
+<section class="card"><h2>Audio engine</h2><div class="buttonrow"><button id="start">▶ 사운드 시작</button><button id="stop" class="secondary">■ 정지</button></div>
+<label>출력 레벨</label><input id="volume" type="range" min="0" max="100" value="70"/>
+<div class="details"><h3>Mapping</h3><p id="timbre"></p><p id="mapping"></p></div>
+<div class="notice"><strong>음원 주의</strong><p>현재는 악기별 차이를 확인하기 위한 합성 음색 placeholder입니다. 실제 실험 전에는 멀티샘플 악기 음원과 라우드니스 보정이 필요합니다.</p></div>
+<h3>Compare & record</h3><div class="buttonrow"><button id="ref">현재 색을 기준으로 저장</button><button id="playref" class="secondary">기준 색 재생</button></div>
+<div class="buttonrow"><button id="record" class="secondary">현재 HSL 기록</button><button id="export" class="secondary">CSV 내보내기</button></div>
+<h3>Sensor (USB)</h3><div class="buttonrow"><button id="connect" class="secondary">Serial 연결</button><button id="disconnect" class="secondary">연결 해제</button></div>
+<div class="buttonrow"><button id="black" class="secondary">검정 기준 측정</button><button id="white" class="secondary">흰색 기준 측정</button></div>
+<p id="status" aria-live="polite">준비됨 · Chrome/Edge와 localhost 권장</p></section></div>
+<footer>상대적 음량·감각식별성·센서 보정은 미검증. IRB 승인 전 참가자 실험 금지.</footer></main>
+<script type="module" src="./src/ui.mjs"></script></body></html>

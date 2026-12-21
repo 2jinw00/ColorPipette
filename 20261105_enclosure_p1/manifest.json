@@ -1,0 +1,242 @@
+{
+  "name": "Color Pipette P1",
+  "units": "mm",
+  "status": "mechanical fit prototype; physical fabrication and firmware not performed",
+  "files": [
+    {
+      "path": "README_KO.md",
+      "bytes": 18162,
+      "sha256": "0b35ed7192cbce002212228000d41b43604e1ce006d720d97d3ba72143b7c312"
+    },
+    {
+      "path": "STEP/01_front_shell.step",
+      "bytes": 1145602,
+      "sha256": "1d09e677e96ac4a54270645d9fe1d16ddee231425b7e9994286ebabd9efa9359"
+    },
+    {
+      "path": "STEP/02_rear_shell.step",
+      "bytes": 1203884,
+      "sha256": "06e4d1765afcf27bac73900136e884f22a3e31526a461fddfb4662dad4081da7"
+    },
+    {
+      "path": "STEP/03_measure_plunger.step",
+      "bytes": 43450,
+      "sha256": "164245b16741e24070370cf60b1fa979a5cd73fb4355517466d0967a40597206"
+    },
+    {
+      "path": "STEP/04_reference_button.step",
+      "bytes": 14651,
+      "sha256": "add46b03cf3a2c3abd789d7b630c269beca1148732d421b6e3d51fa78d60ad6c"
+    },
+    {
+      "path": "STEP/05_slider_knob_fit_only.step",
+      "bytes": 91094,
+      "sha256": "c896078de891402861563e28df97fb976abacf47edc67b85ce7f2e715cae99a0"
+    },
+    {
+      "path": "STEP/06_contact_gasket_TPU.step",
+      "bytes": 60230,
+      "sha256": "41c14d827a31141011755e4ac5ca5540bedcc38ca91ff6b527aa7814d2ff0857"
+    },
+    {
+      "path": "STEP/07_sensor_retainer.step",
+      "bytes": 60332,
+      "sha256": "12a391423aeeb14f61d64f71ce9b8ce3669103eae1f16747792f9d6623a154f6"
+    },
+    {
+      "path": "STEP/ColorPipette_P1_assembly.step",
+      "bytes": 2671752,
+      "sha256": "428d1b52fcf4dc342dfe3e019aac23610a92d3d69892a1a4f903e3bfc57caf76"
+    },
+    {
+      "path": "STL/00_SOLID_grip_check_NOT_enclosure.stl",
+      "bytes": 161284,
+      "sha256": "5d439b9413ad7ea55ab72cfbed8bf70847768e6af6cf1f23fc7dc063fb02b313"
+    },
+    {
+      "path": "STL/01_front_shell.stl",
+      "bytes": 1286984,
+      "sha256": "a954114fc3c6573b0a376d1cb47a6729e2fb3c3b5bab787c8ebf559b1f6d2611"
+    },
+    {
+      "path": "STL/02_rear_shell.stl",
+      "bytes": 1037084,
+      "sha256": "48a810203c5ff4d72dc36f157539dfb62ee286462fa77661451da9208d8373ff"
+    },
+    {
+      "path": "STL/03_measure_plunger.stl",
+      "bytes": 101884,
+      "sha256": "82d6f1e4908c973c079b817db8333dd30be982ad3ba19310b94f726e4b889003"
+    },
+    {
+      "path": "STL/04_reference_button.stl",
+      "bytes": 75484,
+      "sha256": "8c616eb420b011da4f3e208d2e204a1466e3da4394baaff9b8d8154d1dbeabe9"
+    },
+    {
+      "path": "STL/05_slider_knob_fit_only.stl",
+      "bytes": 29484,
+      "sha256": "5176cf9637ace14421f5ff8e43efbfab0ee72cb069ccff35d9ead83092fdb3fe"
+    },
+    {
+      "path": "STL/06_contact_gasket_TPU.stl",
+      "bytes": 52884,
+      "sha256": "d23f215787aba7feccc84e19d789c82359d5a82678ea7ee6e132016ce16974c7"
+    },
+    {
+      "path": "STL/07_sensor_retainer.stl",
+      "bytes": 52884,
+      "sha256": "feae984690d0835ac88f38413650be3e00d1bd94710505ca3420c7d2eb18b490"
+    },
+    {
+      "path": "assembled_render.png",
+      "bytes": 937540,
+      "sha256": "7deb66cca79b48dc19efaf74f59c5f2c58adfdc9a71c172f7aeaab059ee37468"
+    },
+    {
+      "path": "assembly_validation.json",
+      "bytes": 3549,
+      "sha256": "e56be3bd0f63b47f48409f8896065df8badc43accb1f71385473c9adce76dcdb"
+    },
+    {
+      "path": "build_model.py",
+      "bytes": 9857,
+      "sha256": "c68a2e50f0d3be4d8cdb3298a02a79fd62a1cd427721fdbbfc6f3dca8c5248ad"
+    },
+    {
+      "path": "check_assembly.py",
+      "bytes": 1628,
+      "sha256": "f7cbe2e2dc56f66f9d92dac5a35190fec83f77b7b7846506c7bdab2ede7d116f"
+    },
+    {
+      "path": "compose_preview.py",
+      "bytes": 3328,
+      "sha256": "eee2c67fe3665f160c3c5ce4a9566567ab05df76ea82fd14a2cdfc48823b451d"
+    },
+    {
+      "path": "exploded_render.png",
+      "bytes": 1229849,
+      "sha256": "9a2ad32e218f16ec925c2f11e94a61d57c5d0aed078b727d0296d4ff80ef2d16"
+    },
+    {
+      "path": "layout.png",
+      "bytes": 408747,
+      "sha256": "1c26a8d9d167b8569ee632865d97ca463d779817b46d5dc80292aa4d69f320f5"
+    },
+    {
+      "path": "mesh_validation.json",
+      "bytes": 2795,
+      "sha256": "1c93265b0096eef82a33848a4c72eae619c968abe153f1b4f8117b5681b49491"
+    },
+    {
+      "path": "parameters.json",
+      "bytes": 286,
+      "sha256": "482f6833fafe7bd6d25d774718bfc0d8ffddcb297679b6bb5809da370c77b9e1"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 350196,
+      "sha256": "9b4f3c43709e6b649d0d64e9b2080d06a0950c03801276a80d28634f4990747b"
+    },
+    {
+      "path": "preview_mesh/01_front_shell.stl",
+      "bytes": 681584,
+      "sha256": "5bedbaf712b771caad6513cdff121493f966e9ff6695667699c607c99cb03367"
+    },
+    {
+      "path": "preview_mesh/02_rear_shell.stl",
+      "bytes": 522884,
+      "sha256": "f16251a6a83632fd660b6e9976f14fa384efbe2d6ba5eccc86b61474f49fa173"
+    },
+    {
+      "path": "preview_mesh/03_measure_plunger.stl",
+      "bytes": 67884,
+      "sha256": "76094087627cd874b7d6214f1e5c6ae2ac5c8184dc4afead2bfd1244005867ad"
+    },
+    {
+      "path": "preview_mesh/04_reference_button.stl",
+      "bytes": 50284,
+      "sha256": "125c2863145556f1cb1738cef286893f480ec5c6f192533a0edde8b9e07a670e"
+    },
+    {
+      "path": "preview_mesh/05_slider_knob_fit_only.stl",
+      "bytes": 20684,
+      "sha256": "bfc43fe0d2d78c7a258b935b4621fb1e4177dda3ee72b75545ea24b8277ab231"
+    },
+    {
+      "path": "preview_mesh/06_contact_gasket_TPU.stl",
+      "bytes": 35284,
+      "sha256": "f7eabd00353df84442becc444751cfddbb291861cce9a31b5081000c2f4253d7"
+    },
+    {
+      "path": "preview_mesh/07_sensor_retainer.stl",
+      "bytes": 35284,
+      "sha256": "d6ad38913ce74cf14e9fadb0317e2bca44b2f6da171b1f527c5c15e3c75f619e"
+    },
+    {
+      "path": "preview_mesh/amplifier_bare_board.stl",
+      "bytes": 684,
+      "sha256": "7606fde58763526b003db69865ca86f4d891b340094f15c4516dbdf6df21b2ee"
+    },
+    {
+      "path": "preview_mesh/battery_29x36x4p75.stl",
+      "bytes": 684,
+      "sha256": "2d6deafeed26a8a49a293a0acd3c4b3c6729f5148228bf03ed10734a7eeca891"
+    },
+    {
+      "path": "preview_mesh/feather_52p3x22p7x7p2.stl",
+      "bytes": 684,
+      "sha256": "92c35192dffab74a97b19bd87219efb2bdb28800cd1ddd15f5bd5d5fd78f9bd5"
+    },
+    {
+      "path": "preview_mesh/sensor_TCS34725_27x20.stl",
+      "bytes": 684,
+      "sha256": "f9d57ca10f8e6f508ff8aaa1b5219185f34a3f1312aad1690bf7884189b3e3fe"
+    },
+    {
+      "path": "preview_mesh/slide_pot_keepout.stl",
+      "bytes": 684,
+      "sha256": "afe5bb8c92b48aa5df34f73bc142e9983e0b026ce4c470e5fc121d542158bad4"
+    },
+    {
+      "path": "preview_mesh/speaker_30x20x5.stl",
+      "bytes": 684,
+      "sha256": "2eacac106adb53df741428b350d264068cd8cd90f158443e40584cbe18a55200"
+    },
+    {
+      "path": "preview_mesh/top_tact_switch_6x6.stl",
+      "bytes": 684,
+      "sha256": "bceea2c53b5e2b31761e44806bd4bf3e36d86cb6fb9f0125784827b3f0868792"
+    },
+    {
+      "path": "rear_render.png",
+      "bytes": 909927,
+      "sha256": "aeb686f720558eecc52a9739fa514a4b5f34020894533c4822712f09fbaa67fd"
+    },
+    {
+      "path": "reference_labels.svg",
+      "bytes": 1604,
+      "sha256": "3dcca16f5b907fe1814e1e5e473fd64c30a6fd4daa72bd253b4c85a99d114f74"
+    },
+    {
+      "path": "render_model.py",
+      "bytes": 3519,
+      "sha256": "bf59366415c94363e67189e2cfc370f8f8de59c0369ad1837ed5750aa645e731"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 29,
+      "sha256": "e7f8302ef7d7b91e85de742e7cc5cca4dbfce0d54d6446693d2a0ef0d2b83cbd"
+    },
+    {
+      "path": "validate_meshes.py",
+      "bytes": 1410,
+      "sha256": "c11542ad8f8aa0e3c93adaccdb32d07df5c1669dfe481c9dfdc72635eed016f4"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 2108,
+      "sha256": "6d46a395196104c13d0fa4a000282ddf3d4c920fc721d41e7168461874e57f8f"
+    }
+  ]
+}

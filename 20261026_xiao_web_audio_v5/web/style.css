@@ -1,0 +1,14 @@
+:root{font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;color:#e9edf1;background:#11161d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:38px 24px 60px}
+.eyebrow{letter-spacing:.17em;font-size:11px;color:#86aabf;font-weight:700}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;margin:9px 0}
+header p{color:#9da9b7;margin:0 0 25px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{border:1px solid #293747;background:#1a222d;border-radius:16px;padding:22px}.card h2{margin:0 0 18px;font-size:19px}
+.card h3{font-size:13px;margin:21px 0 11px;color:#d0d8e2}.swatch{height:140px;background:#f00;border:1px solid #647080;border-radius:10px;transition:background .07s}
+.hidden-color{background:#303947!important;color:transparent!important}.meta{display:flex;justify-content:space-between;font-size:13px;color:#adbcc9;margin:10px 0 20px}.meta strong{color:#fff}
+label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#cdd9e6;margin:13px 0 6px}output{font-variant-numeric:tabular-nums;color:#9fd7e8}
+input[type=range]{width:100%;accent-color:#8ed6db;cursor:pointer}.pills,.buttonrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{border:1px solid #6f9fac;background:#dce8ee;color:#182532;border-radius:8px;padding:9px 11px;cursor:pointer;font-weight:650;font-size:12px}
+button.secondary{background:#283443;color:#e5edf6;border-color:#3f5369}button:hover{filter:brightness(1.09)}.details{padding:12px 15px;background:#131a22;border-radius:10px;margin-top:18px}
+.details h3{margin:0 0 10px}.details p{font-size:12px;line-height:1.5;color:#b2c5d4}.notice{padding:12px;background:#2a281c;border:1px solid #4d442b;border-radius:10px;margin:14px 0;color:#e8d79e;font-size:12px}.notice p{margin:6px 0 0;line-height:1.55}
+#status{font-size:12px;color:#83c7ce;min-height:2em}footer{font-size:12px;color:#83919c;margin-top:16px}
+@media(max-width:730px){.layout{grid-template-columns:1fr}main{padding:20px 13px}.card{padding:16px}}

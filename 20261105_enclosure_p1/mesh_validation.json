@@ -1,0 +1,146 @@
+{
+  "00_SOLID_grip_check_NOT_enclosure.stl": {
+    "triangles": 3224,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 221254.31,
+    "stl_bbox_mm": [
+      38.0,
+      207.0,
+      53.1
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "01_front_shell.stl": {
+    "triangles": 25738,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 31002.1,
+    "stl_bbox_mm": [
+      38.0,
+      190.0,
+      17.75
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "02_rear_shell.stl": {
+    "triangles": 20740,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 33343.02,
+    "stl_bbox_mm": [
+      38.0,
+      190.0,
+      36.0
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "03_measure_plunger.stl": {
+    "triangles": 2036,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 2829.78,
+    "stl_bbox_mm": [
+      22.0,
+      18.0,
+      22.9
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "04_reference_button.stl": {
+    "triangles": 1508,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 218.34,
+    "stl_bbox_mm": [
+      7.6,
+      7.598,
+      7.0
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.001,
+      0.0
+    ]
+  },
+  "05_slider_knob_fit_only.stl": {
+    "triangles": 588,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 731.73,
+    "stl_bbox_mm": [
+      12.0,
+      10.0,
+      7.1
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "06_contact_gasket_TPU.stl": {
+    "triangles": 1056,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 414.71,
+    "stl_bbox_mm": [
+      32.0,
+      26.0,
+      1.0
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "07_sensor_retainer.stl": {
+    "triangles": 1056,
+    "watertight_edges": true,
+    "nonmanifold_or_boundary_edges": 0,
+    "degenerate_triangles": 0,
+    "positive_volume": true,
+    "volume_mm3": 256.94,
+    "stl_bbox_mm": [
+      27.1,
+      20.1,
+      1.2
+    ],
+    "minimum_coordinate_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
