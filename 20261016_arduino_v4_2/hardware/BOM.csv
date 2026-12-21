@@ -1,0 +1,16 @@
+﻿Reference,Quantity,Description,Part_or_Selection,Notes
+U1,1,Arduino Nano classic / ATmega328P 5V 16MHz,Official Nano A000005 or verified equivalent,Uno R3 can be reused for bench; not Nano Every/33/ESP32/R4
+U2,1,TCS3200 module with fixed white illumination,Existing user module,"Verify pin order, OE and LED enable scheme"
+U3,1,Adafruit VS1053 Codec breakout v2/v4,Adafruit PID 1381,RX/RST 5V-safe; GPIO0/GPIO1 3.3V only
+ALT-U3,0 or 1,SparkFun Musical Instrument Shield,DEV-10587,Uno bench alternative; do not buy both U3 and ALT-U3
+J1,1,12-position keyed connector pair,Select after mechanical design,Custom MCU harness; footprint not assigned
+J2,1,8-position keyed connector pair,Select after mechanical design,Custom TCS3200 harness; can be shortened if OE tied on module
+J3,1,8-position keyed connector pair,Select after mechanical design,Custom audio-control harness
+J4,1,3.5mm stereo TRS jack,Select verified footprint,"Tip L, Ring R, Sleeve AGND; no switch pins needed"
+J5,1,2-position keyed connector pair,Select after mechanical design,Analog L/R from breakout
+SW1-SW3,3,Normally-open momentary pushbutton,Select size after enclosure design,Two electrical contacts; 4-leg tactile variants have internally paired pins
+C1-C2,2,100nF ceramic X7R 16V 0805,Any qualified component,At sensor/audio power entry
+C3,1,10uF ceramic X7R >=10V 0805/1206,Check actual DC bias and footprint,Local bulk; effective capacitance may be lower at 5V
+W1,1 set,Short keyed harnesses,Target sensor lead <150mm,Pin labels on both ends; strain relief
+MECH,1 set,Opaque sensor shroud / fixed spacer,"Initial distance approximately 10mm, adjust by test",Distance repeatability matters; do not assume sensor accuracy
+PCB,1,"2-layer carrier FR-4, target 1.6mm",Design/quote before fabrication,Size follows actual module/enclosure dimensions; no Gerber supplied

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "tests": [
+    "Manual audio rendering",
+    "Reference snapshot and A/B comparison",
+    "Simulated camera capture and ROI processing",
+    "Stop cancels repeats",
+    "Camera releases stream",
+    "CSV download"
+  ],
+  "browser": "Chromium headless; synthetic camera; not actual Colab auth/iframe",
+  "errors": []
+}

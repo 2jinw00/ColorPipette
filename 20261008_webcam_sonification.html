@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Pipette — Webcam Sonification</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #111;
+      color: #f5f5f5;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    .sub {
+      opacity: .8;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    button {
+      font-size: 15px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #666;
+      cursor: pointer;
+    }
+    button.active {
+      outline: 3px solid #8ab4f8;
+    }
+    .status {
+      margin: 10px 0 14px;
+      font-weight: 700;
+    }
+    .video-box {
+      position: relative;
+      width: min(900px, 100%);
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #444;
+    }
+    video {
+      width: 100%;
+      display: block;
+      transform: scaleX(-1);
+    }
+    .cross {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 42px;
+      height: 42px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cross::before,
+    .cross::after {
+      content: "";
+      position: absolute;
+      background: #ff2d2d;
+      box-shadow: 0 0 4px rgba(0,0,0,.8);
+    }
+    .cross::before {
+      left: 20px;
+      top: 0;
+      width: 2px;
+      height: 42px;
+    }
+    .cross::after {
+      left: 0;
+      top: 20px;
+      width: 42px;
+      height: 2px;
+    }
+    .panel {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid #444;
+      border-radius: 12px;
+      background: #1a1a1a;
+    }
+    .swatch {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      border: 1px solid #777;
+      background: #000;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .legend {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: .9;
+    }
+    .warn {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #6d5d00;
+      border-radius: 10px;
+      background: #2a2400;
+    }
+    canvas { display: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Color Pipette — Webcam Sonification</h1>
+  <div class="sub">
+    카메라 영상의 <b>정중앙 1 pixel</b>을 읽어 RGB → HSL로 변환하고,
+    현재 Color Pipette과 같은 함수로 소리로 변환합니다.
+  </div>
+
+  <div class="controls">
+    <button id="cameraBtn">1. Start Camera</button>
+    <button id="singleBtn">2A. S — Single-cycle</button>
+    <button id="doubleBtn">2B. D — Double-cycle</button>
+    <button id="soundBtn">3. Start Sound</button>
+    <button id="stopBtn">Stop Sound</button>
+  </div>
+
+  <div id="status" class="status">
+    Camera OFF / Hue mode WAIT / Sound OFF
+  </div>
+
+  <div class="video-box">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="cross"></div>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <div class="panel">
+    <div id="swatch" class="swatch"></div>
+    <pre id="readout">CENTER RGB = -
+HSL = -
+MODE = WAIT
+MIDI = -
+FREQUENCY = -
+DURATION = -
+GAP = -</pre>
+  </div>
+
+  <div class="legend">
+    <b>Mapping</b><br>
+    Hue → MIDI 57–81 (A3–A5, 약 220–880 Hz)<br>
+    Lightness → note duration 100–870 ms<br>
+    Saturation → silent gap 900–300 ms<br><br>
+
+    <b>S mode</b>: Hue 0–360°가 A3–A5를 1회 sweep<br>
+    <b>D mode</b>: Hue 0–360° 동안 A3–A5를 2회 sweep
+  </div>
+
+  <div class="warn">
+    Chrome에서 카메라 권한을 허용해야 합니다.
+    소리는 브라우저 자동재생 정책 때문에 반드시 <b>Start Sound</b> 버튼을 직접 눌러야 시작됩니다.
+  </div>
+</div>
+
+<script>
+(() => {
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+  const cameraBtn = document.getElementById('cameraBtn');
+  const singleBtn = document.getElementById('singleBtn');
+  const doubleBtn = document.getElementById('doubleBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const stopBtn = document.getElementById('stopBtn');
+
+  const statusEl = document.getElementById('status');
+  const readoutEl = document.getElementById('readout');
+  const swatchEl = document.getElementById('swatch');
+
+  const MIDI_LOW = 57;   // A3
+  const MIDI_HIGH = 81;  // A5
+
+  const DURATION_DARK_MS = 100;
+  const DURATION_LIGHT_MS = 870;
+
+  const GAP_HIGH_SAT_MS = 300;
+  const GAP_LOW_SAT_MS = 900;
+
+  let stream = null;
+  let mode = null; // null | "S" | "D"
+  let soundOn = false;
+  let latest = null;
+
+  let audioCtx = null;
+  let nextTimer = null;
+
+  function clamp(x, min, max) {
+    return Math.max(min, Math.min(max, x));
+  }
+
+  function rgbToHsl(r8, g8, b8) {
+    const r = r8 / 255;
+    const g = g8 / 255;
+    const b = b8 / 255;
+
+    const maxC = Math.max(r, g, b);
+    const minC = Math.min(r, g, b);
+    const delta = maxC - minC;
+
+    const l = (maxC + minC) / 2;
+
+    let h = 0;
+    let s = 0;
+
+    if (delta !== 0) {
+      const denominator = 1 - Math.abs(2 * l - 1);
+      s = denominator > 1e-12 ? delta / denominator : 0;
+
+      if (maxC === r) {
+        h = 60 * (((g - b) / delta) % 6);
+      } else if (maxC === g) {
+        h = 60 * (((b - r) / delta) + 2);
+      } else {
+        h = 60 * (((r - g) / delta) + 4);
+      }
+
+      if (h < 0) h += 360;
+    }
+
+    return { h, s, l };
+  }
+
+  function hueToMidi(h, selectedMode) {
+    h = ((h % 360) + 360) % 360;
+
+    let position = 0;
+
+    if (selectedMode === "S") {
+      position = h / 360;
+    } else if (selectedMode === "D") {
+      const effectiveHue = (2 * h) % 360;
+      position = effectiveHue / 360;
+    }
+
+    return Math.round(
+      clamp(
+        MIDI_LOW + position * (MIDI_HIGH - MIDI_LOW),
+        MIDI_LOW,
+        MIDI_HIGH
+      )
+    );
+  }
+
+  function midiToHz(note) {
+    return 440 * Math.pow(2, (note - 69) / 12);
+  }
+
+  function lightnessToDuration(l) {
+    l = clamp(l, 0, 1);
+    return DURATION_DARK_MS +
+      l * (DURATION_LIGHT_MS - DURATION_DARK_MS);
+  }
+
+  function saturationToGap(s) {
+    s = clamp(s, 0, 1);
+    return GAP_LOW_SAT_MS -
+      s * (GAP_LOW_SAT_MS - GAP_HIGH_SAT_MS);
+  }
+
+  function updateStatus(extra = "") {
+    const cam = stream ? "Camera ON" : "Camera OFF";
+    const md =
+      mode === "S" ? "Single-cycle" :
+      mode === "D" ? "Double-cycle" :
+      "Hue mode WAIT";
+    const snd = soundOn ? "Sound ON" : "Sound OFF";
+
+    statusEl.textContent =
+      `${cam} / ${md} / ${snd}${extra ? " / " + extra : ""}`;
+  }
+
+  function setMode(newMode) {
+    mode = newMode;
+
+    singleBtn.classList.toggle('active', mode === 'S');
+    doubleBtn.classList.toggle('active', mode === 'D');
+
+    updateStatus();
+    updateReadout();
+  }
+
+  function updateReadout() {
+    if (!latest) return;
+
+    const { r, g, b, h, s, l } = latest;
+
+    swatchEl.style.background = `rgb(${r}, ${g}, ${b})`;
+
+    const duration = Math.round(lightnessToDuration(l));
+    const gap = Math.round(saturationToGap(s));
+
+    let midiText = "-";
+    let hzText = "-";
+
+    if (mode) {
+      const midi = hueToMidi(h, mode);
+      const hz = midiToHz(midi);
+
+      midiText = String(midi);
+      hzText = `${hz.toFixed(1)} Hz`;
+    }
+
+    readoutEl.textContent =
+`CENTER RGB = (${r}, ${g}, ${b})
+HSL = (${h.toFixed(1)}°, ${(s * 100).toFixed(1)}%, ${(l * 100).toFixed(1)}%)
+MODE = ${mode ?? "WAIT"}
+MIDI = ${midiText}
+FREQUENCY = ${hzText}
+DURATION = ${duration} ms
+GAP = ${gap} ms`;
+  }
+
+  async function startCamera() {
+    try {
+      if (stream) return;
+
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: "user",
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: false
+      });
+
+      video.srcObject = stream;
+      await video.play();
+
+      updateStatus("camera ready");
+
+    } catch (err) {
+      stream = null;
+      console.error(err);
+
+      updateStatus("CAMERA ERROR");
+
+      alert(
+        "카메라를 시작하지 못했습니다.\n\n" +
+        err.name + ": " + err.message +
+        "\n\nChrome에서 이 페이지의 카메라 권한을 허용했는지 확인하세요."
+      );
+    }
+  }
+
+  function sampleLoop() {
+    if (stream && video.readyState >= 2) {
+      const w = video.videoWidth;
+      const h = video.videoHeight;
+
+      if (w > 0 && h > 0) {
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
+
+        ctx.drawImage(video, 0, 0, w, h);
+
+        const x = Math.floor(w / 2);
+        const y = Math.floor(h / 2);
+
+        const p = ctx.getImageData(x, y, 1, 1).data;
+
+        const r = p[0];
+        const g = p[1];
+        const b = p[2];
+
+        const hsl = rgbToHsl(r, g, b);
+
+        latest = {
+          r, g, b,
+          h: hsl.h,
+          s: hsl.s,
+          l: hsl.l
+        };
+
+        updateReadout();
+      }
+    }
+
+    requestAnimationFrame(sampleLoop);
+  }
+
+  async function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if (audioCtx.state === "suspended") {
+      await audioCtx.resume();
+    }
+  }
+
+  function playTone(freqHz, durationMs) {
+    if (!audioCtx) return;
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freqHz, audioCtx.currentTime);
+
+    const t0 = audioCtx.currentTime;
+    const t1 = t0 + durationMs / 1000;
+
+    // short attack / release to reduce clicking
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.012);
+
+    const releaseStart = Math.max(t0 + 0.02, t1 - 0.03);
+    gain.gain.setValueAtTime(0.18, releaseStart);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(t0);
+    osc.stop(t1 + 0.02);
+  }
+
+  function scheduleNextNote() {
+    if (!soundOn) return;
+
+    if (!mode || !latest) {
+      nextTimer = setTimeout(scheduleNextNote, 100);
+      return;
+    }
+
+    const midi = hueToMidi(latest.h, mode);
+    const hz = midiToHz(midi);
+    const duration = Math.round(lightnessToDuration(latest.l));
+    const gap = Math.round(saturationToGap(latest.s));
+
+    playTone(hz, duration);
+
+    nextTimer = setTimeout(
+      scheduleNextNote,
+      duration + gap
+    );
+  }
+
+  async function startSound() {
+    if (!mode) {
+      alert("먼저 S 또는 D 모드를 선택하세요.");
+      return;
+    }
+
+    if (!latest) {
+      alert("먼저 카메라를 시작하세요.");
+      return;
+    }
+
+    await ensureAudio();
+
+    if (soundOn) return;
+
+    soundOn = true;
+    updateStatus();
+    scheduleNextNote();
+  }
+
+  function stopSound() {
+    soundOn = false;
+
+    if (nextTimer) {
+      clearTimeout(nextTimer);
+      nextTimer = null;
+    }
+
+    updateStatus();
+  }
+
+  cameraBtn.addEventListener('click', startCamera);
+  singleBtn.addEventListener('click', () => setMode("S"));
+  doubleBtn.addEventListener('click', () => setMode("D"));
+  soundBtn.addEventListener('click', startSound);
+  stopBtn.addEventListener('click', stopSound);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 's' || e.key === 'S') {
+      setMode("S");
+    } else if (e.key === 'd' || e.key === 'D') {
+      setMode("D");
+    }
+  });
+
+  updateStatus();
+  sampleLoop();
+})();
+</script>
+</body>
+</html>

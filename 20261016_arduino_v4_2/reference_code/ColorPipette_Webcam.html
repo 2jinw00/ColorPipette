@@ -1,0 +1,152 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Pipette v4.2</title><body><script>/* Color Pipette v4.2: independent numerical core, MIT, 2026-10-16. */
+(function(root){
+'use strict';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const wrap=h=>((h%360)+360)%360;
+const delta=(a,b)=>wrap(a-b+180)-180;
+const anchors=[0,30,60,120,240,270,360];
+const names=[['Cello','Double bass','Clarinet','Bassoon','Trombone','Tuba'],['Violin','Viola','Piccolo','Flute','Trumpet','Horn']];
+const gm=[[42,43,71,70,57,58],[40,41,72,73,56,60]];
+function rgb2hsl(rgb){
+ const [r,g,b]=rgb.map(v=>clamp(v)), hi=Math.max(r,g,b), lo=Math.min(r,g,b), c=hi-lo,l=(hi+lo)/2;
+ let h=0,s=0;
+ if(c>1e-9){s=c/(1-Math.abs(2*l-1));h=60*(hi===r?((g-b)/c)%6:hi===g?(b-r)/c+2:(r-g)/c+4);}
+ return {h:wrap(h),s:clamp(s),l,c};
+}
+function hsl2rgb(h,s,l){h=wrap(h)/60;s=clamp(s);l=clamp(l);let c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs(h%2-1)),m=l-c/2;
+ let r=h<1?[c,x,0]:h<2?[x,c,0]:h<3?[0,c,x]:h<4?[0,x,c]:h<5?[x,0,c]:[c,0,x];return r.map(v=>v+m);}
+function pair(h){h=wrap(h);let i=0;while(i<5&&h>=anchors[i+1])i++;return {i,j:(i+1)%6,a:(h-anchors[i])/(anchors[i+1]-anchors[i])};}
+function mixWeights(s){s=clamp(s);let d=Math.hypot(s,1-s);return {tone:s/d,noise:(1-s)/d};}
+class Mapper{
+ constructor(){this.reset();this.ref=null;}
+ reset(){this.prev=null;this.lastHue=0;}
+ map(hsl,mode='auto',now=0){
+  const {s,l}=hsl, c=hsl.c===undefined?(1-Math.abs(2*l-1))*s:hsl.c;
+  const valid=s>=.05&&c>=.03;
+  const h=valid?wrap(hsl.h):this.lastHue;
+  const candidates=[57+h/30,69+h/30];
+  let k=candidates[0]>=63?0:1, reason='centered-start', predicted=candidates[k], reset=false, scoreGap=null;
+  if(mode==='low'||mode==='high'){k=mode==='high'?1:0;reason='fixed';}
+  else{
+   const base=mode==='reference'&&this.ref?.valid?this.ref:(mode==='auto'&&this.prev&&now-this.prev.time<=2500?this.prev:null);
+   if(base){
+    const d=delta(h,base.h);
+    if(Math.abs(d)>120){k=base.k;reason='large-jump-hold';}
+    else{
+     predicted=base.m+d/30;
+     const J=candidates.map((m,i)=>Math.abs(m-predicted)+(i!==base.k?.35:0));
+     k=J[0]<J[1]?0:1;scoreGap=Math.abs(J[0]-J[1]);
+     if(J[base.k]<=J[k]+.25)k=base.k;
+     reason=mode==='reference'?'reference':'trace';
+     reset=Math.abs(candidates[k]-predicted)>2;
+     if(reset)reason+='-range-limit';
+    }
+   }else if(mode==='reference')reason='reference-missing';
+  }
+  if(!valid){if(this.prev&&mode!=='low'&&mode!=='high'){k=this.prev.k;}reason='hue-held-low-chroma';}
+  const m=candidates[k], p=pair(h), q=clamp((c-.01)/.04), effectiveS=s*q;
+  const w=mixWeights(effectiveS), db=-30+18*clamp(l);
+  const out={h,s,l,c,valid,effectiveS,m,k,f:440*2**((m-69)/12),lowHz:220*2**(h/360),highHz:440*2**(h/360),db,gain:10**(db/20),...p,...w,reason,rangeLimit:reset,scoreGap,time:now};
+  if(valid){this.lastHue=h;this.prev={h,m,k,time:now};}
+  return out;
+ }
+ save(p){this.ref={...p};}
+}
+function calibrate(raw,black,white,matrix=null){
+ let rgb=raw.slice(),clipped=false;
+ if(black&&white){rgb=rgb.map((v,i)=>{if(white[i]-black[i]<.08)throw Error('Calibration span < 0.08');return (v-black[i])/(white[i]-black[i]);});}
+ if(matrix){rgb=matrix.map(row=>row[0]*rgb[0]+row[1]*rgb[1]+row[2]*rgb[2]+row[3]);}
+ clipped=rgb.some(v=>v<0||v>1);return {rgb:rgb.map(v=>clamp(v)),clipped};
+}
+const API={clamp,wrap,delta,anchors,names,gm,rgb2hsl,hsl2rgb,pair,mixWeights,Mapper,calibrate};
+root.CP=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
+})(typeof globalThis!=='undefined'?globalThis:this);
+/* Analytic timbre sketches, not recorded instruments. All assets generated locally. */
+(function(root){
+'use strict';
+// Harmonic amplitudes 1..10. Names identify design anchors, not faithful acoustic emulations.
+const spectra=[
+ [[1,.65,.48,.32,.25,.17,.12,.09,.06,.04],[1,.52,.32,.26,.17,.10,.07,.04,.03,.02],[1,.10,.58,.08,.28,.04,.14,.02,.08,.01],[1,.25,.56,.18,.35,.12,.18,.08,.08,.05],[1,.8,.6,.42,.3,.2,.12,.08,.05,.03],[1,.45,.25,.15,.08,.04,.02,.01,.005,.002]],
+ [[1,.8,.6,.45,.32,.23,.16,.12,.09,.06],[1,.7,.48,.35,.24,.17,.12,.08,.05,.03],[1,.22,.12,.05,.03,.015,.008,.004,.002,.001],[1,.3,.16,.08,.04,.02,.01,.005,.003,.001],[1,.9,.75,.6,.45,.32,.23,.16,.11,.07],[1,.55,.28,.14,.07,.04,.02,.01,.006,.003]]
+];
+function rms(a){let sum=0;for(const x of a)sum+=x*x;return Math.sqrt(sum/a.length);}
+function normalize(a,target){const r=rms(a);if(r>1e-9)for(let n=0;n<a.length;n++)a[n]*=target/r;return a;}
+function waveform(spec,f,sr,n){const a=new Float32Array(n);for(let j=0;j<n;j++){let t=j/sr,env=Math.min(1,t/.025,(n/sr-t)/.05);let v=0;for(let k=0;k<spec.length;k++)if(f*(k+1)<sr*.45)v+=spec[k]*Math.sin(2*Math.PI*f*(k+1)*t);a[j]=v*Math.max(0,env);}return normalize(a,1);}
+function render(p,sr=44100,master=1){
+ const n=Math.round(.5*sr),a=waveform(spectra[p.k][p.i],p.f,sr,n),b=waveform(spectra[p.k][p.j],p.f,sr,n),tone=new Float32Array(n),noise=new Float32Array(n);
+ let seed=20261016,prev=0;
+ for(let j=0;j<n;j++){tone[j]=(1-p.a)*a[j]+p.a*b[j];seed=(Math.imul(seed,1664525)+1013904223)>>>0;const x=seed/2147483648-1;let t=j/sr;const env=Math.max(0,Math.min(1,t/.008,(.5-t)/.03));noise[j]=(x-.7*prev)*env*(.55+.45*Math.exp(-t*14));prev=x;}
+ normalize(tone,1);normalize(noise,1);
+ const out=new Float32Array(n);for(let j=0;j<n;j++)out[j]=p.tone*tone[j]+p.noise*noise[j];normalize(out,.35);
+ let peak=0;for(let j=0;j<n;j++){out[j]*=p.gain*master;peak=Math.max(peak,Math.abs(out[j]));}
+ const peakScale=peak>.95?.95/peak:1;if(peakScale<1)for(let j=0;j<n;j++)out[j]*=peakScale;
+ return {samples:out,rms:rms(out),peak:peak*peakScale,peakScale,sampleRate:sr};
+}
+function wav(samples,sr){let b=new ArrayBuffer(44+samples.length*2),v=new DataView(b);const str=(o,s)=>{for(let j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j));};str(0,'RIFF');v.setUint32(4,36+samples.length*2,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,samples.length*2,true);for(let j=0;j<samples.length;j++)v.setInt16(44+j*2,Math.round(Math.max(-1,Math.min(1,samples[j]))*32767),true);return b;}
+root.CPSynth={render,wav,rms};if(typeof module!=='undefined'&&module.exports)module.exports=root.CPSynth;
+})(globalThis);
+async function mountColorPipette(host, initialMatrix=null){
+const $=id=>host.querySelector('#'+id), C=globalThis.CP, S=globalThis.CPSynth;
+let mapper=new C.Mapper(),stream=null,ac=null,active=[],looping=false,timer=null,token=0,busy=false,last=null,logs=[],black=null,white=null,matrix=initialMatrix,cx=.5,cy=.5;
+const calibration=()=>({version:'4.2',black,white,matrix,roi:{cx,cy,size:Number($('roi').value)},device:stream?.getVideoTracks()[0]?.label||null});
+const status=t=>$('status').textContent=t;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const download=(data,type,name)=>{const a=document.createElement('a');let url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);};
+const stamp=()=>new Date().toISOString().replace(/[:.]/g,'-');
+function stop(){token++;looping=false;clearTimeout(timer);$('loop').textContent='반복 켜기';for(const x of active){try{x.stop();}catch{}}active=[];status('정지됨');}
+async function audio(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();return ac;}
+async function sound(p){const soundToken=token;await audio();if(soundToken!==token)return null;const master=Number($('master').value)/100,r=S.render(p,ac.sampleRate,master);let b=ac.createBuffer(1,r.samples.length,ac.sampleRate);b.copyToChannel(r.samples,0);const n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+.015);active.push(n);n.onended=()=>{active=active.filter(x=>x!==n);n.disconnect();};return {...r,master,audioContextTime:ac.currentTime+.015};}
+function moveROI(){const size=Number($('roi').value)/100;cx=C.clamp(cx,size/2,1-size/2);cy=C.clamp(cy,size/2,1-size/2);Object.assign($('roiBox').style,{width:(size*100)+'%',height:(size*100)+'%',left:((cx-size/2)*100)+'%',top:((cy-size/2)*100)+'%'});}
+function frame(){const v=$('video');if(!stream||v.readyState<2)throw Error('먼저 웹캠을 켜고 허용해 주세요.');const canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(v,0,0,160,120);const sz=Number($('roi').value)/100,w=Math.max(2,Math.floor(sz*160)),h=Math.max(2,Math.floor(sz*120)),x=Math.max(0,Math.min(160-w,Math.floor(cx*160-w/2))),y=Math.max(0,Math.min(120-h,Math.floor(cy*120-h/2)));const data=ctx.getImageData(x,y,w,h).data,channels=[[],[],[]];let clipped=0;for(let i=0;i<data.length;i+=4){for(let k=0;k<3;k++)channels[k].push(data[i+k]/255);if(Math.max(data[i],data[i+1],data[i+2])>=253)clipped++;}let sd=[];const rgb=channels.map(a=>{a.sort((a,b)=>a-b);const b=a.slice(Math.floor(a.length*.1),Math.ceil(a.length*.9));let mean=b.reduce((a,b)=>a+b,0)/b.length;sd.push(Math.sqrt(b.reduce((a,b)=>a+(b-mean)**2,0)/b.length));return mean;});return {rgb,roiSD:Math.max(...sd),clippedFraction:clipped/(data.length/4)};}
+async function capture(){let fs=[];for(let i=0;i<3;i++){fs.push(frame());if(i<2)await sleep(40);}return {rgb:[0,1,2].map(k=>fs.reduce((s,f)=>s+f.rgb[k],0)/3),roiSD:Math.max(...fs.map(f=>f.roiSD)),clippedFraction:Math.max(...fs.map(f=>f.clippedFraction))};}
+async function measure(mode=$('mode').value){const measureToken=token;let hsl,raw=null,corrected=null,quality={},source=$('source').value;
+ if(source==='camera'){const data=await capture();raw=data.rgb;quality={roiSD:data.roiSD,clippedFraction:data.clippedFraction};const cal=C.calibrate(raw,black,white,matrix);corrected=cal.rgb;quality.calibrationClipped=cal.clipped;hsl=C.rgb2hsl(corrected);}else{hsl={h:Number($('h').value),s:Number($('s').value)/100,l:Number($('l').value)/100};hsl.c=(1-Math.abs(2*hsl.l-1))*hsl.s;corrected=C.hsl2rgb(hsl.h,hsl.s,hsl.l);}
+ if(measureToken!==token)throw Error('측정이 취소되었습니다.');
+ const p=mapper.map(hsl,mode,performance.now());return {...p,measuredHue:hsl.h,source,rawRGB:raw,rgb:corrected,quality,mode};}
+function show(p){last=p;$('swatch').style.background=`rgb(${p.rgb.map(v=>Math.round(v*255)).join(',')})`;$('freq').textContent=p.f.toFixed(2)+' Hz';$('params').textContent=`H ${p.h.toFixed(1)}° · S ${(p.s*100).toFixed(1)}% · L ${(p.l*100).toFixed(1)}% · ${p.k?'고음':'저음'}`;$('instruments').textContent=`${C.names[p.k][p.i]} ${((1-p.a)*100).toFixed(0)}% + ${C.names[p.k][p.j]} ${(p.a*100).toFixed(0)}%`;$('details').textContent=`후보 ${p.lowHz.toFixed(2)} / ${p.highHz.toFixed(2)} Hz | gain ${p.db.toFixed(1)} dB | tone/noise 계수 ${p.tone.toFixed(3)} / ${p.noise.toFixed(3)} | 선택: ${p.reason}`;let warnings=[];if(!p.valid)warnings.push('Hue 신뢰도 낮음: 마지막 유효 Hue 유지');if(p.rangeLimit)warnings.push('두 음역 범위를 넘어 음정 도약 발생');if(p.quality?.roiSD>.08)warnings.push('측정 영역의 색이 불균일함');if(p.quality?.clippedFraction>.1)warnings.push('영상 하이라이트 클리핑: 노출을 낮추세요');status(warnings.join(' / ')||'측정 완료');}
+function record(p,event,r=null){logs.push({...clone(p),event,wallTime:new Date().toISOString(),label:$('label').value,calibration:calibration(),master:Number($('master').value)/100,audioRMS:r?.rms??null,audioPeak:r?.peak??null,peakScale:r?.peakScale??null,audioContextTime:r?.audioContextTime??null});$('count').textContent=`기록 ${logs.length}건 · 영상은 저장하지 않습니다`;}
+async function playOnce(){if(busy)return;busy=true;const t=token;try{await audio();const p=await measure();if(t!==token)return;const r=await sound(p);show(p);record(p,'target',r);}finally{busy=false;}}
+function bind(id,fn){$(id).addEventListener('click',async()=>{try{await fn();}catch(e){status(e.message);}});}
+bind('camera',async()=>{if(stream)return;stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'environment'},audio:false});$('video').srcObject=stream;await $('video').play();$('source').value='camera';$('camlabel').textContent='클릭하여 측정 위치 선택';mapper.reset();status('웹캠 연결됨 · 검정/흰색 보정을 권장합니다.');});
+bind('stopcam',()=>{stop();stream?.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('source').value='manual';$('camlabel').textContent='카메라 꺼짐';});
+bind('lock',async()=>{if(!stream)throw Error('웹캠을 먼저 켜세요.');const tr=stream.getVideoTracks()[0],caps=tr.getCapabilities?.()||{},settings=tr.getSettings(),constraint={};for(const key of ['exposureMode','whiteBalanceMode','focusMode'])if(caps[key]?.includes('manual'))constraint[key]='manual';for(const key of ['exposureTime','colorTemperature','focusDistance'])if(caps[key]&&Number.isFinite(settings[key]))constraint[key]=settings[key];if(!Object.keys(constraint).length)throw Error('이 카메라/브라우저는 수동 고정을 제공하지 않습니다. 고정 조명에서 사용하세요.');await tr.applyConstraints({advanced:[constraint]});status('고정 요청 전송됨: '+JSON.stringify(tr.getSettings()));});
+$('video').addEventListener('click',e=>{let r=e.target.getBoundingClientRect();cx=(e.clientX-r.left)/r.width;cy=(e.clientY-r.top)/r.height;moveROI();});$('roi').oninput=moveROI;
+for(const id of ['h','s','l','master'])$(id).addEventListener('input',()=>{$({h:'hv',s:'sv',l:'lv',master:'mv'}[id]).textContent=$(id).value+(id==='h'?'°':'%');});
+['빨강','주황','노랑','초록','파랑','보라'].forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.style.borderBottom=`3px solid hsl(${C.anchors[i]} 80% 50%)`;b.onclick=()=>{$('source').value='manual';$('h').value=C.anchors[i];$('s').value=100;$('l').value=50;for(const id of ['h','s','l'])$(id).dispatchEvent(new Event('input'));};$('anchors').appendChild(b);});
+function calText(){$('calstatus').textContent=`검정 ${black?'저장':'없음'} · 흰색 ${white?'저장':'없음'} · 3×4 색 행렬 ${matrix?'적용':'없음'}${black&&white?'':' · 두 기준이 모두 있어야 정규화'}`;}
+for(const id of ['black','white'])bind(id,async()=>{stop();const calToken=token;const r=(await capture()).rgb;if(calToken!==token)return;const b=id==='black'?r:black,w=id==='white'?r:white;if(b&&w&&w.some((x,i)=>x-b[i]<.08))throw Error('보정 실패: 흰색과 검정의 차이가 너무 작거나 역전되었습니다.');black=b;white=w;mapper.reset();mapper.ref=null;refText();calText();status(id==='black'?'검정 기준 저장됨':'흰색 기준 저장됨');});
+bind('clearcal',()=>{black=white=matrix=null;mapper.reset();mapper.ref=null;refText();calText();});
+bind('exportcal',()=>download(JSON.stringify(calibration(),null,2),'application/json','ColorPipette_calibration.json'));
+$('importcal').onchange=async e=>{try{const c=JSON.parse(await e.target.files[0].text());const arr=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);if(c.black!=null&&!arr(c.black,3)||c.white!=null&&!arr(c.white,3)||c.matrix!=null&&(!Array.isArray(c.matrix)||c.matrix.length!==3||!c.matrix.every(r=>arr(r,4))))throw Error('보정 파일 형식이 잘못되었습니다.');if(c.black&&c.white&&c.white.some((x,i)=>x-c.black[i]<.08))throw Error('잘못된 보정 범위');black=c.black||null;white=c.white||null;matrix=c.matrix||null;mapper.reset();mapper.ref=null;refText();calText();}catch(e){status(e.message);}};
+bind('play',async()=>{stop();await playOnce();});
+bind('loop',async()=>{if(looping){stop();return;}await audio();looping=true;$('loop').textContent='반복 끄기';const run=async()=>{try{await playOnce();}catch(e){stop();status(e.message);return;}if(looping)timer=setTimeout(run,750);};await run();});
+bind('mute',stop);bind('reset',()=>{stop();mapper.reset();status('직전 측정 맥락 초기화됨 · 기준색은 유지');});
+$('mode').onchange=()=>{stop();mapper.reset();};$('source').onchange=()=>{stop();mapper.reset();};
+function refText(){const r=mapper.ref;$('refstatus').textContent=r?`기준 H ${r.h.toFixed(1)}° / S ${(r.s*100).toFixed(1)} / L ${(r.l*100).toFixed(1)} · ${r.f.toFixed(2)} Hz · ${r.valid?'유효 Hue':'무채색: Hue 기준으로 사용 안 함'}`:'저장된 기준 없음';}
+bind('saveref',async()=>{stop();const p=await measure();mapper.save(p);show(p);record(p,'reference_saved');refText();});
+bind('playref',async()=>{stop();if(!mapper.ref)throw Error('기준색을 먼저 저장하세요.');const r=await sound(mapper.ref);record(mapper.ref,'reference_replay',r);status('저장된 기준음 재생');});
+bind('compare',async()=>{stop();if(!mapper.ref)throw Error('기준색을 먼저 저장하세요.');if(busy)throw Error('진행 중인 측정이 끝난 뒤 다시 누르세요.');busy=true;const t=token;try{await audio();$('mode').value='reference';const p=await measure('reference');if(t!==token)return;const r=await sound(mapper.ref);record(mapper.ref,'compare_reference',r);await sleep(750);if(t!==token)return;const r2=await sound(p);show(p);record(p,'compare_target',r2);}finally{busy=false;}});
+bind('clearref',()=>{mapper.ref=null;refText();});
+bind('csv',()=>{const cols=['wallTime','event','label','source','mode','h','measuredHue','s','l','c','valid','effectiveS','k','m','f','lowHz','highHz','i','j','a','tone','noise','db','reason','rangeLimit','master','audioRMS','audioPeak','rawRGB','rgb','quality','calibration'];const cell=v=>'"'+String(typeof v==='object'?JSON.stringify(v):v??'').replaceAll('"','""')+'"';download('\ufeff'+[cols.join(','),...logs.map(r=>cols.map(k=>cell(r[k])).join(','))].join('\n'),'text/csv;charset=utf-8','ColorPipette_'+stamp()+'.csv');});
+bind('session',()=>download(JSON.stringify({version:'4.2',calibration:calibration(),reference:mapper.ref,logs},null,2),'application/json','ColorPipette_'+stamp()+'.json'));
+bind('wav',()=>{if(!last)throw Error('먼저 한 번 듣기를 누르세요.');const r=S.render(last,44100,Number($('master').value)/100);download(S.wav(r.samples,44100),'audio/wav','ColorPipette_'+last.f.toFixed(2)+'Hz.wav');});
+calText();moveROI();
+const cleanup=()=>{stop();stream?.getTracks().forEach(t=>t.stop());ac?.close();};window.addEventListener('pagehide',cleanup,{once:true});
+// Colab cell rerun: mounted host removal releases camera and audio resources.
+const observer=new MutationObserver(()=>{if(!host.isConnected){observer.disconnect();cleanup();}});observer.observe(document.body,{childList:true,subtree:true});
+return {mapper,getLogs:()=>logs,stop,cleanup};
+}
+
+const UI_HTML="<div class=\"cp\">\n<header><span class=\"tag\">COLOR PIPETTE / v4.2</span><h1>색을 듣는 실험실</h1><p>Webcam → HSL → 두 음역 선택 → 음색 · 질감 · 음량</p></header>\n<div class=\"notice\">악기 이름은 합성음의 기준점입니다. 실제 악기 녹음이 아니며, 웹캠 색값은 조명·노출의 영향을 받습니다.</div>\n<div class=\"grid\">\n<section><h2>01 입력</h2><div class=\"row\"><button id=\"camera\">웹캠 켜기</button><button id=\"stopcam\">웹캠 끄기</button><select id=\"source\" aria-label=\"입력 선택\"><option value=\"manual\">HSL 직접 입력</option><option value=\"camera\">웹캠</option></select></div>\n<div class=\"camera\"><video id=\"video\" playsinline muted></video><div id=\"roiBox\"></div><span id=\"camlabel\">카메라 또는 아래 슬라이더를 사용하세요</span></div>\n<canvas id=\"canvas\" width=\"160\" height=\"120\" hidden></canvas>\n<div class=\"row\"><label>측정 영역 <input id=\"roi\" type=\"range\" min=\"10\" max=\"70\" value=\"25\"></label><button id=\"lock\">노출·WB 고정 시도</button></div>\n<p class=\"hint\">영상에서 측정할 위치를 클릭하세요. 반사광·그림자·경계를 피하고 균일한 면을 선택합니다.</p>\n<label class=\"slider\">H <input id=\"h\" type=\"range\" min=\"0\" max=\"359.9\" step=\"0.1\" value=\"0\"><output id=\"hv\">0°</output></label>\n<label class=\"slider\">S <input id=\"s\" type=\"range\" min=\"0\" max=\"100\" step=\"0.1\" value=\"100\"><output id=\"sv\">100%</output></label>\n<label class=\"slider\">L <input id=\"l\" type=\"range\" min=\"0\" max=\"100\" step=\"0.1\" value=\"50\"><output id=\"lv\">50%</output></label>\n<div id=\"anchors\" class=\"row\"></div>\n<h3>색 보정</h3><div class=\"row\"><button id=\"black\">검정 저장</button><button id=\"white\">흰색 저장</button><button id=\"clearcal\">보정 지우기</button></div><div class=\"row\"><button id=\"exportcal\">보정 내보내기</button><label class=\"file\">보정 불러오기<input id=\"importcal\" type=\"file\" accept=\".json\"></label></div><p id=\"calstatus\" class=\"hint\">미보정 · 원본 RGB 사용</p>\n</section>\n<section><h2>02 음향 / 비교</h2><div class=\"row\"><button class=\"primary\" id=\"play\">한 번 듣기</button><button id=\"loop\">반복 켜기</button><button id=\"mute\">즉시 정지</button></div>\n<div class=\"row\"><label>음역 선택 <select id=\"mode\"><option value=\"auto\">자동 · 직전 측정</option><option value=\"reference\">기준색 비교</option><option value=\"low\">저음 고정</option><option value=\"high\">고음 고정</option></select></label><button id=\"reset\">측정 맥락 초기화</button></div>\n<label class=\"slider\">Master <input id=\"master\" type=\"range\" min=\"0\" max=\"100\" value=\"60\"><output id=\"mv\">60%</output></label>\n<div class=\"readout\"><div id=\"swatch\"></div><div><strong id=\"freq\">— Hz</strong><p id=\"params\">한 번 듣기를 누르면 측정값이 고정됩니다.</p><p id=\"instruments\">—</p></div></div>\n<div id=\"details\" class=\"detail\">500 ms 재생 · 최소 250 ms 쉼</div><p id=\"status\" role=\"status\" aria-live=\"polite\">준비됨</p>\n<h3>기준색</h3><div class=\"row\"><button id=\"saveref\">현재색을 기준으로 저장</button><button id=\"playref\">기준음 듣기</button><button id=\"compare\">기준 → 현재 비교</button><button id=\"clearref\">기준 지우기</button></div><p id=\"refstatus\" class=\"hint\">저장된 기준 없음</p>\n<h3>기록 / 내보내기</h3><label>조건·시료 이름 <input id=\"label\" type=\"text\" placeholder=\"sample_01\" maxlength=\"80\"></label><div class=\"row\"><button id=\"csv\">측정 CSV</button><button id=\"session\">전체 세션 JSON</button><button id=\"wav\">현재 소리 WAV</button></div><p id=\"count\" class=\"hint\">기록 0건 · 영상은 저장하지 않습니다</p>\n</section></div>\n<footer>저채도일수록 타악기성 노이즈 증가 · 명도가 높을수록 gain 증가 · HSL 사용 (HSV 아님)<br>반복 측정 전 흰색/검정 보정, 고정 거리·조명, 낮은 청취 볼륨으로 확인하세요.</footer>\n</div>\n";
+const UI_CSS=".cp{font:14px/1.5 system-ui,-apple-system,sans-serif;color:#17283b;max-width:1120px;margin:auto;padding:24px;background:#f3f6fa;border-radius:18px}.cp *{box-sizing:border-box}.cp header{padding:4px 4px 18px}.cp .tag{font-size:11px;letter-spacing:2px;color:#267b85;font-weight:800}.cp h1{font-size:30px;letter-spacing:-1px;margin:6px 0}.cp h2{font-size:16px;margin:0 0 14px}.cp h3{font-size:14px;margin:24px 0 8px}.cp p{margin:6px 0}.cp .notice{background:#e4edf2;border-left:4px solid #278e96;padding:10px 14px;margin-bottom:16px;border-radius:6px}.cp .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cp section{background:white;border:1px solid #dce4ec;padding:20px;border-radius:12px;min-width:0}.cp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.cp button,.cp select,.cp input[type=text],.cp .file{font:inherit;border:1px solid #c8d5df;border-radius:7px;background:#fff;padding:8px 10px;color:#24394d}.cp button{cursor:pointer}.cp button:hover{background:#edf6f7}.cp button.primary{background:#087e87;color:#fff;border-color:#087e87}.cp button:disabled{opacity:.5;cursor:wait}.cp input[type=range]{accent-color:#07858d;min-width:40px}.cp .slider{display:flex;align-items:center;gap:10px;margin:14px 0}.cp .slider input{flex:1}.cp output{min-width:50px;text-align:right;font-variant-numeric:tabular-nums}.cp .hint, .cp footer{font-size:12px;color:#586d81}.cp .camera{position:relative;width:100%;aspect-ratio:4/3;background:#142a3c;border-radius:10px;overflow:hidden;margin:14px 0;max-height:270px}.cp video{width:100%;height:100%;object-fit:fill}.cp #roiBox{position:absolute;border:2px solid #fff;width:25%;height:25%;top:37.5%;left:37.5%;pointer-events:none;box-shadow:0 0 0 1px #0005}.cp #camlabel{position:absolute;left:15px;bottom:12px;color:white;font-size:12px}.cp .readout{display:flex;gap:15px;align-items:center;margin:20px 0}.cp #swatch{width:76px;height:88px;background:#ddd;border:1px solid #d8e0e7;border-radius:10px;flex-shrink:0}.cp #freq{font-size:27px;font-variant-numeric:tabular-nums}.cp #params,.cp #instruments,.cp .detail{font-size:12px}.cp .detail{padding:12px;background:#f1f6f9;border-radius:8px;font-variant-numeric:tabular-nums}.cp #status{padding:10px 0;color:#16717b;min-height:42px}.cp .file input{max-width:170px;font-size:11px}.cp footer{padding:20px 4px 0}.cp #anchors button{font-size:11px;padding:6px 9px}.cp button:focus-visible{outline:3px solid #78c5d3}.cp label{max-width:100%}@media(max-width:760px){.cp{padding:12px}.cp .grid{grid-template-columns:1fr}.cp section{padding:16px}}\n";
+const COLOR_MATRIX=null;
+(async()=>{
+ if(window.__colorPipetteHost)window.__colorPipetteHost.remove();
+ const host=document.createElement('div'); document.body.appendChild(host); window.__colorPipetteHost=host;
+ host.innerHTML=UI_HTML;
+ const style=document.createElement('style'); style.textContent=UI_CSS;host.prepend(style);
+ window.__colorPipette=await mountColorPipette(host,COLOR_MATRIX);
+ if(window.google?.colab?.output) google.colab.output.setIframeHeight(document.documentElement.scrollHeight,true);
+})();
+</script></body></html>

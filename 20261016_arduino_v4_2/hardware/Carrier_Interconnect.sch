@@ -1,0 +1,332 @@
+EESchema Schematic File Version 4
+LIBS:Carrier_Interconnect-cache
+EELAYER 29 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title "Color Pipette v4.2 - Modular carrier interconnect"
+Date "2026-10-16"
+Rev "A / design input - not fabrication release"
+Comp "Prototype handoff"
+Comment1 "Custom harness pin numbers; NOT module physical header order"
+Comment2 "USB 5V only. Adafruit PID1381 v2/v4 audio interface."
+Comment3 "Confirm footprints and module revision before PCB layout."
+Comment4 "No Gerber, ERC/DRC or physical verification included."
+$EndDescr
+$Comp
+L CONN12 J1
+U 1 1 61000001
+P 2300 2700
+F 0 "J1" H 2300 2000 50 0000 C CNN
+F 1 "MCU_HARNESS" H 2300 3400 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    2300 2700
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	2000 2150 1400 2150
+Text Label 1400 2150 0 40 ~ 0
+USB_5V
+Wire Wire Line
+	2000 2250 1400 2250
+Text Label 1400 2250 0 40 ~ 0
+GND
+Wire Wire Line
+	2000 2350 1400 2350
+Text Label 1400 2350 0 40 ~ 0
+MIDI_TX
+Wire Wire Line
+	2000 2450 1400 2450
+Text Label 1400 2450 0 40 ~ 0
+AUDIO_RESET
+Wire Wire Line
+	2000 2550 1400 2550
+Text Label 1400 2550 0 40 ~ 0
+TCS_OUT
+Wire Wire Line
+	2000 2650 1400 2650
+Text Label 1400 2650 0 40 ~ 0
+TCS_S0
+Wire Wire Line
+	2000 2750 1400 2750
+Text Label 1400 2750 0 40 ~ 0
+TCS_S1
+Wire Wire Line
+	2000 2850 1400 2850
+Text Label 1400 2850 0 40 ~ 0
+TCS_S2
+Wire Wire Line
+	2000 2950 1400 2950
+Text Label 1400 2950 0 40 ~ 0
+TCS_S3
+Wire Wire Line
+	2000 3050 1400 3050
+Text Label 1400 3050 0 40 ~ 0
+BTN_SAMPLE
+Wire Wire Line
+	2000 3150 1400 3150
+Text Label 1400 3150 0 40 ~ 0
+BTN_REFERENCE
+Wire Wire Line
+	2000 3250 1400 3250
+Text Label 1400 3250 0 40 ~ 0
+BTN_MUTE
+$Comp
+L CONN8 J2
+U 1 1 61000002
+P 5600 2350
+F 0 "J2" H 5600 1850 50 0000 C CNN
+F 1 "TCS3200_HARNESS" H 5600 2850 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    5600 2350
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	5300 2000 4700 2000
+Text Label 4700 2000 0 40 ~ 0
+USB_5V
+Wire Wire Line
+	5300 2100 4700 2100
+Text Label 4700 2100 0 40 ~ 0
+GND
+Wire Wire Line
+	5300 2200 4700 2200
+Text Label 4700 2200 0 40 ~ 0
+TCS_S0
+Wire Wire Line
+	5300 2300 4700 2300
+Text Label 4700 2300 0 40 ~ 0
+TCS_S1
+Wire Wire Line
+	5300 2400 4700 2400
+Text Label 4700 2400 0 40 ~ 0
+TCS_S2
+Wire Wire Line
+	5300 2500 4700 2500
+Text Label 4700 2500 0 40 ~ 0
+TCS_S3
+Wire Wire Line
+	5300 2600 4700 2600
+Text Label 4700 2600 0 40 ~ 0
+TCS_OUT
+Wire Wire Line
+	5300 2700 4700 2700
+Text Label 4700 2700 0 40 ~ 0
+GND
+$Comp
+L CONN8 J3
+U 1 1 61000003
+P 9500 2350
+F 0 "J3" H 9500 1850 50 0000 C CNN
+F 1 "ADAFRUIT_1381_HARNESS" H 9500 2850 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    9500 2350
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	9200 2000 8600 2000
+Text Label 8600 2000 0 40 ~ 0
+USB_5V
+Wire Wire Line
+	9200 2100 8600 2100
+Text Label 8600 2100 0 40 ~ 0
+GND
+Wire Wire Line
+	9200 2200 8600 2200
+Text Label 8600 2200 0 40 ~ 0
+MIDI_TX
+Wire Wire Line
+	9200 2300 8600 2300
+Text Label 8600 2300 0 40 ~ 0
+AUDIO_RESET
+Wire Wire Line
+	9200 2400 8600 2400
+Text Label 8600 2400 0 40 ~ 0
+AUDIO_3V3
+Wire Wire Line
+	9200 2500 8600 2500
+Text Label 8600 2500 0 40 ~ 0
+AUDIO_3V3
+Wire Wire Line
+	9200 2600 8600 2600
+Text Label 8600 2600 0 40 ~ 0
+GND
+Wire Wire Line
+	9200 2700 8600 2700
+Text Label 8600 2700 0 40 ~ 0
+AUDIO_AGND
+$Comp
+L CONN3 J4
+U 1 1 61000004
+P 9500 4100
+F 0 "J4" H 9500 3850 50 0000 C CNN
+F 1 "AUDIO_OUTPUT" H 9500 4350 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    9500 4100
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	9200 4000 8600 4000
+Text Label 8600 4000 0 40 ~ 0
+AUDIO_L
+Wire Wire Line
+	9200 4100 8600 4100
+Text Label 8600 4100 0 40 ~ 0
+AUDIO_R
+Wire Wire Line
+	9200 4200 8600 4200
+Text Label 8600 4200 0 40 ~ 0
+AUDIO_AGND
+$Comp
+L CONN2 J5
+U 1 1 61000005
+P 5600 4100
+F 0 "J5" H 5600 3900 50 0000 C CNN
+F 1 "AUDIO_SIGNALS_IN" H 5600 4300 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    5600 4100
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	5300 4050 4700 4050
+Text Label 4700 4050 0 40 ~ 0
+AUDIO_L
+Wire Wire Line
+	5300 4150 4700 4150
+Text Label 4700 4150 0 40 ~ 0
+AUDIO_R
+$Comp
+L CP_SWITCH SW1
+U 1 1 61000006
+P 2300 4650
+F 0 "SW1" H 2300 4450 50 0000 C CNN
+F 1 "SW_NO_MEASURE" H 2300 4850 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    2300 4650
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	2000 4600 1400 4600
+Text Label 1400 4600 0 40 ~ 0
+BTN_SAMPLE
+Wire Wire Line
+	2000 4700 1400 4700
+Text Label 1400 4700 0 40 ~ 0
+GND
+$Comp
+L CP_SWITCH SW2
+U 1 1 61000007
+P 2300 5350
+F 0 "SW2" H 2300 5150 50 0000 C CNN
+F 1 "SW_NO_REFERENCE" H 2300 5550 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    2300 5350
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	2000 5300 1400 5300
+Text Label 1400 5300 0 40 ~ 0
+BTN_REFERENCE
+Wire Wire Line
+	2000 5400 1400 5400
+Text Label 1400 5400 0 40 ~ 0
+GND
+$Comp
+L CP_SWITCH SW3
+U 1 1 61000008
+P 2300 6050
+F 0 "SW3" H 2300 5850 50 0000 C CNN
+F 1 "SW_NO_MUTE" H 2300 6250 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    2300 6050
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	2000 6000 1400 6000
+Text Label 1400 6000 0 40 ~ 0
+BTN_MUTE
+Wire Wire Line
+	2000 6100 1400 6100
+Text Label 1400 6100 0 40 ~ 0
+GND
+$Comp
+L CP_CAP C1
+U 1 1 61000009
+P 5600 5100
+F 0 "C1" H 5600 4900 50 0000 C CNN
+F 1 "100nF_TCS_CONNECTOR" H 5600 5300 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    5600 5100
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	5300 5050 4700 5050
+Text Label 4700 5050 0 40 ~ 0
+USB_5V
+Wire Wire Line
+	5300 5150 4700 5150
+Text Label 4700 5150 0 40 ~ 0
+GND
+$Comp
+L CP_CAP C2
+U 1 1 6100000A
+P 5600 5850
+F 0 "C2" H 5600 5650 50 0000 C CNN
+F 1 "100nF_AUDIO_CONNECTOR" H 5600 6050 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    5600 5850
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	5300 5800 4700 5800
+Text Label 4700 5800 0 40 ~ 0
+USB_5V
+Wire Wire Line
+	5300 5900 4700 5900
+Text Label 4700 5900 0 40 ~ 0
+GND
+$Comp
+L CP_CAP C3
+U 1 1 6100000B
+P 9500 5350
+F 0 "C3" H 9500 5150 50 0000 C CNN
+F 1 "10uF_10V_X7R" H 9500 5550 45 0000 C CNN
+F 2 "" H 0 0 50 0001 C CNN
+F 3 "" H 0 0 50 0001 C CNN
+	1    9500 5350
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	9200 5300 8600 5300
+Text Label 8600 5300 0 40 ~ 0
+USB_5V
+Wire Wire Line
+	9200 5400 8600 5400
+Text Label 8600 5400 0 40 ~ 0
+GND
+Text Notes 1000 1050 0 100 ~ 12
+MODULAR CARRIER / DESIGN HANDOFF
+Text Notes 1000 1300 0 50 ~ 0
+J1-J5 are CUSTOM harnesses. Connect each pin by the connections.csv table.
+Text Notes 1000 1450 0 50 ~ 0
+C1/C2 are bypass capacitors; SW1..3 are normally-open switches.
+Text Notes 6400 6250 0 50 ~ 0
+AUDIO_3V3 is provided by the VS1053 breakout; never tie to USB_5V.
+Text Notes 6400 6400 0 50 ~ 0
+LOUT/ROUT/AGND are v2/v4 outputs; GBUF must not be used as ground.
+Text Notes 1000 6850 0 50 ~ 0
+Assign verified physical footprints before PCB layout.
+Text Notes 1000 7000 0 50 ~ 0
+No direct 4/8-ohm speaker. Use headphones or powered-speaker input.
+$EndSCHEMATC

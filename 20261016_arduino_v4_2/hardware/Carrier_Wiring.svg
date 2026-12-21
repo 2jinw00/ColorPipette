@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1170" viewBox="0 0 1500 1170">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#16304a}.head{font-size:30px;font-weight:bold}.sub{font-size:17px;fill:#526d85}.label{font-size:18px;font-weight:bold}.line{font-size:15px}.note{font-size:16px}</style>
+<rect width="1500" height="1170" fill="#f2f6fa"/>
+<text x="55" y="60" class="head">Color Pipette v4.2 / electrical interconnect</text>
+<text x="55" y="92" class="sub">Uno R3 or classic Nano + TCS3200 + Adafruit VS1053 PID 1381 v2/v4</text>
+<rect x="55" y="130" width="420" height="430" rx="12" fill="white" stroke="#c5d5e2"/>
+<text x="75" y="164" class="label">J1 / MCU harness</text>
+<text x="75" y="198" class="line">01  USB_5V  =  5V</text>
+<text x="75" y="225" class="line">02  GND  =  GND</text>
+<text x="75" y="252" class="line">03  MIDI_TX  =  D3</text>
+<text x="75" y="279" class="line">04  AUDIO_RESET  =  D4</text>
+<text x="75" y="306" class="line">05  TCS_OUT  =  D5 (T1)</text>
+<text x="75" y="333" class="line">06  TCS_S0  =  D6</text>
+<text x="75" y="360" class="line">07  TCS_S1  =  D7</text>
+<text x="75" y="387" class="line">08  TCS_S2  =  D8</text>
+<text x="75" y="414" class="line">09  TCS_S3  =  D9</text>
+<text x="75" y="441" class="line">10  BTN_SAMPLE  =  A0</text>
+<text x="75" y="468" class="line">11  BTN_REFERENCE  =  A1</text>
+<text x="75" y="495" class="line">12  BTN_MUTE  =  A2</text>
+<rect x="530" y="130" width="410" height="350" rx="12" fill="white" stroke="#c5d5e2"/>
+<text x="550" y="164" class="label">J2 / TCS3200 harness</text>
+<text x="550" y="198" class="line">01  USB_5V  →  VCC</text>
+<text x="550" y="225" class="line">02  GND  →  GND</text>
+<text x="550" y="252" class="line">03  TCS_S0  →  S0</text>
+<text x="550" y="279" class="line">04  TCS_S1  →  S1</text>
+<text x="550" y="306" class="line">05  TCS_S2  →  S2</text>
+<text x="550" y="333" class="line">06  TCS_S3  →  S3</text>
+<text x="550" y="360" class="line">07  TCS_OUT  →  OUT</text>
+<text x="550" y="387" class="line">08  GND  →  OE, if exposed</text>
+<text x="550" y="414" class="line">20% scale: S0 HIGH, S1 LOW</text>
+<rect x="995" y="130" width="450" height="430" rx="12" fill="white" stroke="#c5d5e2"/>
+<text x="1015" y="164" class="label">J3 / VS1053 breakout harness</text>
+<text x="1015" y="198" class="line">01  USB_5V → VIN/VCC</text>
+<text x="1015" y="225" class="line">02  GND → GND</text>
+<text x="1015" y="252" class="line">03  MIDI_TX → RX (31250 bps)</text>
+<text x="1015" y="279" class="line">04  AUDIO_RESET → RST</text>
+<text x="1015" y="306" class="line">05  AUDIO_3V3 ← 3V3 output</text>
+<text x="1015" y="333" class="line">06  AUDIO_3V3 → GPIO1</text>
+<text x="1015" y="360" class="line">07  GND → GPIO0</text>
+<text x="1015" y="387" class="line">08  AUDIO_AGND ← AGND</text>
+<text x="1015" y="414" class="line">3V3 → GPIO1; GPIO0 → GND</text>
+<text x="1015" y="441" class="line">5V must NOT enter GPIO1</text>
+<rect x="55" y="600" width="420" height="230" rx="12" fill="white" stroke="#c5d5e2"/>
+<text x="75" y="634" class="label">Buttons / internal MCU pullups</text>
+<text x="75" y="668" class="line">SW1: A0 / BTN_SAMPLE ↔ GND</text>
+<text x="75" y="695" class="line">SW2: A1 / BTN_REFERENCE ↔ GND</text>
+<text x="75" y="722" class="line">SW3: A2 / BTN_MUTE ↔ GND</text>
+<text x="75" y="749" class="line">Normally-open momentary switches</text>
+<text x="75" y="776" class="line">30 ms debounce; long press = 1.2 s</text>
+<rect x="530" y="520" width="410" height="310" rx="12" fill="white" stroke="#c5d5e2"/>
+<text x="550" y="554" class="label">Power / local bypass</text>
+<text x="550" y="588" class="line">USB → MCU → USB_5V rail</text>
+<text x="550" y="615" class="line">USB_5V ↔ C1 100nF ↔ GND</text>
+<text x="550" y="642" class="line">C1 placed at sensor connector</text>
+<text x="550" y="669" class="line">USB_5V ↔ C2 100nF ↔ GND</text>
+<text x="550" y="696" class="line">C2 placed at audio connector</text>
+<text x="550" y="723" class="line">USB_5V ↔ C3 10uF ↔ GND</text>
+<text x="550" y="750" class="line">No battery charger on this board</text>
+<text x="550" y="777" class="line">No parallel external 5V source</text>
+<rect x="995" y="600" width="450" height="230" rx="12" fill="white" stroke="#c5d5e2"/>
+<text x="1015" y="634" class="label">Audio / v2-v4 coupled output</text>
+<text x="1015" y="668" class="line">VS1053 LOUT → J5.1 → J4.1 TIP</text>
+<text x="1015" y="695" class="line">VS1053 ROUT → J5.2 → J4.2 RING</text>
+<text x="1015" y="722" class="line">AGND → J3.8 → J4.3 SLEEVE</text>
+<text x="1015" y="749" class="line">Headphones or powered-speaker input</text>
+<text x="1015" y="776" class="line">No direct 4Ω/8Ω speaker; no GBUF tie</text>
+<rect x="55" y="875" width="1390" height="220" rx="12" fill="#e0ecf2"/>
+<text x="78" y="913" class="note">NET LABELS define electrical connections; this is not a module placement drawing.</text>
+<text x="78" y="942" class="note">J1–J5 numbering is a NEW custom harness order. Match actual module pins by their printed names.</text>
+<text x="78" y="971" class="note">The SparkFun Musical Instrument Shield DEV-10587 instead uses its stacked headers and onboard jack.</text>
+<text x="78" y="1000" class="note">Use 5V-capable Adafruit RX/RST inputs only. Generic VS1053 boards may require level conversion.</text>
+<text x="78" y="1029" class="note">PCB layout, physical footprints, connector orientation, ERC/DRC and bench measurements remain to be completed.</text>
+<text x="78" y="1058" class="note">DELIVERABLE STATUS: design/assembly handoff — not manufacturing Gerbers.</text>
+</svg>

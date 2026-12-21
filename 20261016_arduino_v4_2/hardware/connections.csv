@@ -1,0 +1,46 @@
+Reference,Pin,Net,Connect_to,Note
+J1,1,USB_5V,Uno/Nano 5V,Harness position is custom; match by module silkscreen
+J1,2,GND,Uno/Nano GND,Harness position is custom; match by module silkscreen
+J1,3,MIDI_TX,Uno/Nano D3,Harness position is custom; match by module silkscreen
+J1,4,AUDIO_RESET,Uno/Nano D4,Harness position is custom; match by module silkscreen
+J1,5,TCS_OUT,Uno/Nano D5 (T1),Harness position is custom; match by module silkscreen
+J1,6,TCS_S0,Uno/Nano D6,Harness position is custom; match by module silkscreen
+J1,7,TCS_S1,Uno/Nano D7,Harness position is custom; match by module silkscreen
+J1,8,TCS_S2,Uno/Nano D8,Harness position is custom; match by module silkscreen
+J1,9,TCS_S3,Uno/Nano D9,Harness position is custom; match by module silkscreen
+J1,10,BTN_SAMPLE,Uno/Nano A0,Harness position is custom; match by module silkscreen
+J1,11,BTN_REFERENCE,Uno/Nano A1,Harness position is custom; match by module silkscreen
+J1,12,BTN_MUTE,Uno/Nano A2,Harness position is custom; match by module silkscreen
+J2,1,USB_5V,TCS3200 VCC,Harness position is custom; match by module silkscreen
+J2,2,GND,TCS3200 GND,Harness position is custom; match by module silkscreen
+J2,3,TCS_S0,TCS3200 S0,Harness position is custom; match by module silkscreen
+J2,4,TCS_S1,TCS3200 S1,Harness position is custom; match by module silkscreen
+J2,5,TCS_S2,TCS3200 S2,Harness position is custom; match by module silkscreen
+J2,6,TCS_S3,TCS3200 S3,Harness position is custom; match by module silkscreen
+J2,7,TCS_OUT,TCS3200 OUT,Harness position is custom; match by module silkscreen
+J2,8,GND,"TCS3200 OE, if exposed",Harness position is custom; match by module silkscreen
+J3,1,USB_5V,Adafruit VIN/VCC,Harness position is custom; match by module silkscreen
+J3,2,GND,Adafruit GND,Harness position is custom; match by module silkscreen
+J3,3,MIDI_TX,Adafruit RX (5V safe on approved module),Harness position is custom; match by module silkscreen
+J3,4,AUDIO_RESET,Adafruit RST,Harness position is custom; match by module silkscreen
+J3,5,AUDIO_3V3,Adafruit 3V3 OUTPUT,Harness position is custom; match by module silkscreen
+J3,6,AUDIO_3V3,Adafruit GPIO1 (3V3 ONLY),Harness position is custom; match by module silkscreen
+J3,7,GND,Adafruit GPIO0,Harness position is custom; match by module silkscreen
+J3,8,AUDIO_AGND,Adafruit AGND (v2/v4),Harness position is custom; match by module silkscreen
+J4,1,AUDIO_L,3.5mm jack TIP / left,Harness position is custom; match by module silkscreen
+J4,2,AUDIO_R,3.5mm jack RING / right,Harness position is custom; match by module silkscreen
+J4,3,AUDIO_AGND,3.5mm jack SLEEVE / return,Harness position is custom; match by module silkscreen
+J5,1,AUDIO_L,Adafruit LOUT (v2/v4),Harness position is custom; match by module silkscreen
+J5,2,AUDIO_R,Adafruit ROUT (v2/v4),Harness position is custom; match by module silkscreen
+SW1,1,BTN_SAMPLE,Momentary NO switch,Internal MCU pullup
+SW1,2,GND,Momentary NO switch,
+SW2,1,BTN_REFERENCE,Momentary NO switch,Internal MCU pullup
+SW2,2,GND,Momentary NO switch,
+SW3,1,BTN_MUTE,Momentary NO switch,Internal MCU pullup
+SW3,2,GND,Momentary NO switch,
+C1,1,USB_5V,Capacitor positive/pin1,10uF for C3; 100nF for C1/C2
+C1,2,GND,Capacitor return/pin2,
+C2,1,USB_5V,Capacitor positive/pin1,10uF for C3; 100nF for C1/C2
+C2,2,GND,Capacitor return/pin2,
+C3,1,USB_5V,Capacitor positive/pin1,10uF for C3; 100nF for C1/C2
+C3,2,GND,Capacitor return/pin2,

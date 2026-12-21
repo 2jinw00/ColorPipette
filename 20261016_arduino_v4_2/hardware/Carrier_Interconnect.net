@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<export version="E">
+  <design>
+    <source>Carrier_Interconnect.sch</source>
+    <date>2026-10-16</date>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>MCU_HARNESS</value>
+    </comp>
+    <comp ref="J2">
+      <value>TCS3200_HARNESS</value>
+    </comp>
+    <comp ref="J3">
+      <value>ADAFRUIT_1381_HARNESS</value>
+    </comp>
+    <comp ref="J4">
+      <value>AUDIO_OUTPUT</value>
+    </comp>
+    <comp ref="J5">
+      <value>AUDIO_SIGNALS_IN</value>
+    </comp>
+    <comp ref="SW1">
+      <value>SW_NO_MEASURE</value>
+    </comp>
+    <comp ref="SW2">
+      <value>SW_NO_REFERENCE</value>
+    </comp>
+    <comp ref="SW3">
+      <value>SW_NO_MUTE</value>
+    </comp>
+    <comp ref="C1">
+      <value>100nF_TCS_CONNECTOR</value>
+    </comp>
+    <comp ref="C2">
+      <value>100nF_AUDIO_CONNECTOR</value>
+    </comp>
+    <comp ref="C3">
+      <value>10uF_10V_X7R</value>
+    </comp>
+  </components>
+  <nets>
+    <net code="1" name="USB_5V">
+      <node ref="J1" pin="1" />
+      <node ref="J2" pin="1" />
+      <node ref="J3" pin="1" />
+      <node ref="C1" pin="1" />
+      <node ref="C2" pin="1" />
+      <node ref="C3" pin="1" />
+    </net>
+    <net code="2" name="GND">
+      <node ref="J1" pin="2" />
+      <node ref="J2" pin="2" />
+      <node ref="J2" pin="8" />
+      <node ref="J3" pin="2" />
+      <node ref="J3" pin="7" />
+      <node ref="SW1" pin="2" />
+      <node ref="SW2" pin="2" />
+      <node ref="SW3" pin="2" />
+      <node ref="C1" pin="2" />
+      <node ref="C2" pin="2" />
+      <node ref="C3" pin="2" />
+    </net>
+    <net code="3" name="MIDI_TX">
+      <node ref="J1" pin="3" />
+      <node ref="J3" pin="3" />
+    </net>
+    <net code="4" name="AUDIO_RESET">
+      <node ref="J1" pin="4" />
+      <node ref="J3" pin="4" />
+    </net>
+    <net code="5" name="TCS_OUT">
+      <node ref="J1" pin="5" />
+      <node ref="J2" pin="7" />
+    </net>
+    <net code="6" name="TCS_S0">
+      <node ref="J1" pin="6" />
+      <node ref="J2" pin="3" />
+    </net>
+    <net code="7" name="TCS_S1">
+      <node ref="J1" pin="7" />
+      <node ref="J2" pin="4" />
+    </net>
+    <net code="8" name="TCS_S2">
+      <node ref="J1" pin="8" />
+      <node ref="J2" pin="5" />
+    </net>
+    <net code="9" name="TCS_S3">
+      <node ref="J1" pin="9" />
+      <node ref="J2" pin="6" />
+    </net>
+    <net code="10" name="BTN_SAMPLE">
+      <node ref="J1" pin="10" />
+      <node ref="SW1" pin="1" />
+    </net>
+    <net code="11" name="BTN_REFERENCE">
+      <node ref="J1" pin="11" />
+      <node ref="SW2" pin="1" />
+    </net>
+    <net code="12" name="BTN_MUTE">
+      <node ref="J1" pin="12" />
+      <node ref="SW3" pin="1" />
+    </net>
+    <net code="13" name="AUDIO_3V3">
+      <node ref="J3" pin="5" />
+      <node ref="J3" pin="6" />
+    </net>
+    <net code="14" name="AUDIO_AGND">
+      <node ref="J3" pin="8" />
+      <node ref="J4" pin="3" />
+    </net>
+    <net code="15" name="AUDIO_L">
+      <node ref="J4" pin="1" />
+      <node ref="J5" pin="1" />
+    </net>
+    <net code="16" name="AUDIO_R">
+      <node ref="J4" pin="2" />
+      <node ref="J5" pin="2" />
+    </net>
+  </nets>
+</export>
