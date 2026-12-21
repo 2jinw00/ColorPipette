@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="375" viewBox="0 0 890 375">
+<text x="20" y="31" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#00468C">Pairwise Ordering Accuracy</text>
+<text x="20" y="60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#526579">Percentage of correctly ordered color pairs</text>
+<text x="20" y="110" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#062F4E">Hue</text>
+<text x="870" y="110" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" fill="#00468C">99.7%</text>
+<rect x="20" y="119" width="850" height="20" rx="0" fill="#E5E9ED"/>
+<rect x="20" y="119" width="847.45" height="20" rx="0" fill="#00468C"/>
+<text x="20" y="159" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#526579">359 / 360 correctly ordered pairs</text>
+<text x="20" y="193" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#062F4E">Saturation</text>
+<text x="870" y="193" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" fill="#00468C">72.5%</text>
+<rect x="20" y="202" width="850" height="20" rx="0" fill="#E5E9ED"/>
+<rect x="20" y="202" width="616.25" height="20" rx="0" fill="#337FB6"/>
+<text x="20" y="242" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#526579">261 / 360 correctly ordered pairs</text>
+<text x="20" y="276" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#062F4E">Lightness</text>
+<text x="870" y="276" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" fill="#00468C">82.2%</text>
+<rect x="20" y="285" width="850" height="20" rx="0" fill="#E5E9ED"/>
+<rect x="20" y="285" width="698.7" height="20" rx="0" fill="#76B2CF"/>
+<text x="20" y="325" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#526579">296 / 360 correctly ordered pairs</text>
+<text x="20" y="359" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#526579">Exploratory pilot (N = 4; 8 trials per color dimension)</text>
+</svg>

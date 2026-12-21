@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Color Pipette NE3 prototype for macOS (Python 3.10+).
+
+AiSee/BK7231U wire format documented by pedrodinisf/otoscope-viewer:
+https://github.com/pedrodinisf/otoscope-viewer (MIT).
+Independent implementation; hardware compatibility remains to be tested.
+Install: python3 -m pip install numpy opencv-python
+Run: python3 ColorPipette_NE3.py [--demo] [--interface en0]
+"""
+import argparse
+import colorsys
+import platform
+import re
+import socket
+import subprocess
+import tempfile
+import threading
+import time
+import wave
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+DISCOVERY = bytes.fromhex('eeffeeff 00000100 01000000')
+START_PREFIX = bytes.fromhex('eeffeeff 02000400 01000200')
+ACK = bytes.fromhex('eeffeeff 02000400 01000000')
+RATE = 44100
+WINDOW = 'Color Pipette | NE3'
+
+
+def wifi_interface():
+    if platform.system() != 'Darwin':
+        return None
+    try:
+        out = subprocess.check_output(['networksetup', '-listallhardwareports'], text=True)
+        match = re.search(r'Hardware Port: (?:Wi-Fi|AirPort)\s*\nDevice: (\S+)', out)
+        return match.group(1) if match else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+class JpegAssembler:
+    def __init__(self):
+        self.buffer = None
+
+    def feed(self, packet):
+        if len(packet) <= 16 or packet.startswith(b'\xee\xff\xee\xff'):
+            return None
+        payload = packet[16:]
+        start = payload.find(b'\xff\xd8')
+        if start >= 0:
+            self.buffer = bytearray(payload[start:])
+        elif self.buffer is not None:
+            self.buffer.extend(payload)
+        if self.buffer is None:
+            return None
+        end = self.buffer.find(b'\xff\xd9')
+        if end >= 0:
+            jpg = bytes(self.buffer[:end + 2])
+            self.buffer = None
+            return jpg
+        if len(self.buffer) > 2_000_000:
+            self.buffer = None
+        return None
+
+
+class Camera:
+    def __init__(self, ip, interface):
+        self.ip, self.interface = ip, interface
+        self.stop_event = threading.Event()
+        self.lock = threading.Lock()
+        self.frame, self.timestamp = None, 0.0
+        self.status = 'Connecting...'
+        self.thread = threading.Thread(target=self.run, daemon=True)
+
+    def report(self, message):
+        self.status = message
+        print(message, flush=True)
+
+    def start(self):
+        self.thread.start()
+
+    def close(self):
+        self.stop_event.set()
+        self.thread.join(timeout=2.5)
+
+    def run(self):
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                local_ip = '0.0.0.0'
+                if self.interface:
+                    if platform.system() != 'Darwin':
+                        raise RuntimeError('--interface is supported on macOS only')
+                    local_ip = subprocess.check_output(['ipconfig', 'getifaddr', self.interface], text=True).strip()
+                    if not local_ip:
+                        raise RuntimeError('Wi-Fi interface has no IPv4 address')
+                    try:
+                        sock.setsockopt(socket.IPPROTO_IP, 25, socket.if_nametoindex(self.interface))
+                    except OSError as exc:
+                        print('Interface binding unavailable; using source IP:', exc)
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 262144)
+                sock.bind((local_ip, 0))
+                port = sock.getsockname()[1]
+                self.report(f'Local {local_ip}:{port} -> {self.ip}')
+                sock.settimeout(0.25)
+                sock.sendto(DISCOVERY, (self.ip, 10005))
+                deadline = time.monotonic() + 1
+                while time.monotonic() < deadline and not self.stop_event.is_set():
+                    try:
+                        data, addr = sock.recvfrom(65535)
+                        if addr[0] == self.ip and data.startswith(DISCOVERY[:4]):
+                            self.report('Discovery reply received')
+                            break
+                    except socket.timeout:
+                        pass
+                packet = START_PREFIX + port.to_bytes(2, 'little') + b'\x00\x00'
+                assembler = JpegAssembler()
+                last_frame, last_start, attempts = 0.0, 0.0, 0
+                ack_received = False
+                while not self.stop_event.is_set():
+                    now = time.monotonic()
+                    if now - last_frame > 3 and now - last_start >= 2:
+                        if attempts >= 5:
+                            raise RuntimeError('No video. Check Wi-Fi, IP and firmware compatibility.')
+                        sock.sendto(packet, (self.ip, 10006))
+                        attempts += 1
+                        last_start = now
+                        self.report(f'START {attempts}/5; waiting for video')
+                    try:
+                        data, addr = sock.recvfrom(65535)
+                    except socket.timeout:
+                        continue
+                    if addr[0] != self.ip:
+                        continue
+                    if data.startswith(ACK):
+                        if not ack_received:
+                            self.report('START acknowledged; waiting for JPEG')
+                        ack_received = True
+                        continue
+                    jpg = assembler.feed(data)
+                    if jpg is None:
+                        continue
+                    frame = cv2.imdecode(np.frombuffer(jpg, dtype=np.uint8), cv2.IMREAD_COLOR)
+                    if frame is None:
+                        continue
+                    if attempts or not last_frame:
+                        self.report('Live video received')
+                    last_frame = time.monotonic()
+                    attempts = 0
+                    with self.lock:
+                        self.frame, self.timestamp = frame, last_frame
+        except (OSError, RuntimeError, subprocess.SubprocessError, cv2.error) as exc:
+            if not self.stop_event.is_set():
+                self.report(f'Camera error: {exc}')
+
+    def latest(self):
+        with self.lock:
+            return self.frame, self.timestamp
+
+
+def sample_color(frame, roi, gains):
+    height, width = frame.shape[:2]
+    side = max(1, min(roi, height, width))
+    x, y = (width - side) // 2, (height - side) // 2
+    patch = frame[y:y+side, x:x+side]
+    raw = patch[:, :, ::-1].mean(axis=(0, 1))  # BGR -> RGB
+    rgb = np.clip(raw * gains, 0, 255)
+    h, l, s = colorsys.rgb_to_hls(*(rgb / 255))
+    return raw, rgb, (h, s, l), (x, y, side)
+
+
+def sonify(h, s, l, instrument='Flute', seconds=1.15):
+    """Approximate synthesis, not a port of the existing SoundFont engine."""
+    t = np.arange(int(RATE * seconds)) / RATE
+    rng = np.random.default_rng()
+    # Seven equal hue sectors, one major-scale octave (prototype choice).
+    scale = (0, 2, 4, 5, 7, 9, 11)
+    step = int((h % 1) * len(scale))
+    f = 261.6256 * 2 ** (scale[step] / 12)
+    harmonics = {'Flute': (1, .13, .06), 'Oboe': (1, .55, .32, .22),
+                 'Clarinet': (1, .04, .40, .02, .15)}[instrument]
+    tone = sum(a * np.sin(2 * np.pi * f * (i+1) * t) for i, a in enumerate(harmonics))
+    tone /= sum(harmonics)
+    noise = rng.normal(0, .32, len(t))
+    noise = np.convolve(noise, np.ones(5) / 5, mode='same')
+    env = np.minimum(t/.045, 1) * np.minimum((seconds-t)/.09, 1)
+    # Low saturation: less pitched tone, more breath-like noise.
+    melody = (np.sqrt(s) * tone + np.sqrt(1-s) * 2.2 * noise) * env
+    # Suppress hue for achromatic colors.
+    if s < .06 or l < .015 or l > .985:
+        melody = 2.2 * noise * env * .25
+    # Lightness: crossfade from bass drum to brighter snare-like attack.
+    perc = np.zeros_like(t)
+    for offset in (0, .52):
+        u = t - offset
+        mask = u >= 0
+        v = u[mask]
+        bass = np.sin(2*np.pi*(48*v + 35*(1-np.exp(-25*v))/25)) * np.exp(-12*v)
+        snare = (.7*rng.normal(0, .65, len(v)) + .3*np.sin(2*np.pi*185*v)) * np.exp(-19*v)
+        perc[mask] += ((1-l)*bass + l*snare) * np.minimum(v/.003, 1)
+    audio = (.32 * melody + .24 * perc) * np.minimum((seconds-t)/.02, 1)
+    return np.int16(np.clip(audio, -.85, .85) * 32767)
+
+
+def write_wav(path, audio):
+    with wave.open(str(path), 'wb') as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(RATE)
+        file.writeframes(audio.astype('<i2').tobytes())
+
+
+class Player:
+    def __init__(self, directory):
+        self.directory = Path(directory)
+        self.process = None
+        self.counter = 0
+
+    def play(self, hsl, instrument):
+        self.close()
+        self.counter += 1
+        path = self.directory / f'sample-{self.counter}.wav'
+        write_wav(path, sonify(*hsl, instrument))
+        try:
+            self.process = subprocess.Popen(['/usr/bin/afplay', str(path)])
+        except OSError:
+            print('afplay unavailable. Audio is saved at:', path)
+
+    def close(self):
+        if self.process is not None and self.process.poll() is None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait()
+        self.process = None
+        for path in self.directory.glob('sample-*.wav'):
+            path.unlink(missing_ok=True)
+
+
+def demo_frame(index):
+    colors = [(230,35,35), (240,135,35), (240,220,35), (40,175,80),
+              (35,100,220), (110,60,185), (125,125,125), (65,80,100),
+              (170,195,225), (245,245,245)]
+    return np.full((480,480,3), colors[index % len(colors)][::-1], np.uint8)
+
+
+def text(image, value, x, y, size=.55, color=(225,225,225)):
+    cv2.putText(image, value, (x,y), cv2.FONT_HERSHEY_SIMPLEX, size, color, 1, cv2.LINE_AA)
+
+
+def render(frame, result, status, instrument, roi, calibrated, demo):
+    canvas = np.full((590, 850, 3), 25, dtype=np.uint8)
+    text(canvas, 'COLOR PIPETTE / NE3', 18, 29, .74)
+    text(canvas, status[:105], 18, 52, .45, (160,205,175))
+    if frame is not None:
+        h, w = frame.shape[:2]
+        factor = min(480/w, 480/h)
+        dw, dh = round(w*factor), round(h*factor)
+        preview = cv2.resize(frame, (dw,dh))
+        if result is not None:
+            raw, rgb, hsl, (x,y,side) = result
+            p1 = (round(x*factor), round(y*factor))
+            p2 = (round((x+side)*factor)-1, round((y+side)*factor)-1)
+            cv2.rectangle(preview, p1, p2, (0,0,0), 4)
+            cv2.rectangle(preview, p1, p2, (255,255,255), 1)
+            cv2.drawMarker(preview, (dw//2, dh//2), (255,255,255), cv2.MARKER_CROSS, 12, 1)
+        left, top = 18+(480-dw)//2, 65+(480-dh)//2
+        canvas[top:top+dh,left:left+dw] = preview
+    else:
+        text(canvas, 'Waiting for camera...', 85, 295, .7)
+    px = 520
+    if result is not None:
+        _, rgb, (h,s,l), _ = result
+        r,g,b = np.round(rgb).astype(int)
+        canvas[74:163,px:830] = (b,g,r)
+        text(canvas, f'#{r:02X}{g:02X}{b:02X}', px, 192, .8)
+        text(canvas, f'RGB  {r}, {g}, {b}', px, 219)
+        for i, (label,val,formatted) in enumerate((('Hue',h,f'{h*360:.1f} deg' if s>=.06 else 'undefined'),
+                ('Saturation',s,f'{s*100:.1f}%'),('Lightness',l,f'{l*100:.1f}%'))):
+            yy = 259+i*65
+            text(canvas, f'{label}: {formatted}', px, yy)
+            cv2.rectangle(canvas,(px,yy+10),(830,yy+18),(60,60,60),-1)
+            cv2.rectangle(canvas,(px,yy+10),(px+round(310*val),yy+18),(180,180,180),-1)
+    else:
+        text(canvas, 'No fresh color sample', px, 110)
+    text(canvas, f'Instrument: {instrument} (1/2/3)', px, 470)
+    text(canvas, f'ROI: {roi} px (+/-)', px, 495)
+    text(canvas, 'White balance: '+('custom' if calibrated else 'off'), px, 520)
+    text(canvas, 'SPACE: play | W: white balance | R: reset | Q: quit', 18, 568, .5)
+    if demo:
+        text(canvas, 'N: next demo color', px, 545, .5)
+    return canvas
+
+
+def self_test():
+    a = JpegAssembler()
+    frame = demo_frame(4)
+    ok, data = cv2.imencode('.jpg', frame)
+    assert ok
+    data = data.tobytes()
+    result = None
+    for pos in range(0, len(data), 500):
+        result = a.feed(b'\x00'*16+data[pos:pos+500])
+    assert result == data
+    raw, rgb, (h,s,l), _ = sample_color(np.full((20,20,3),(0,0,255),np.uint8), 10, np.ones(3))
+    assert np.allclose(rgb,[255,0,0]) and np.allclose([h,s,l],[0,1,.5])
+    audio = sonify(h,s,l)
+    assert len(audio) == int(1.15*RATE) and audio.dtype == np.int16
+    with tempfile.TemporaryDirectory() as tmp:
+        write_wav(Path(tmp)/'test.wav', audio)
+        with wave.open(str(Path(tmp)/'test.wav')) as f:
+            assert f.getframerate() == RATE
+    assert render(frame,sample_color(frame,25,np.ones(3)),'TEST','Flute',25,False,True).shape == (590,850,3)
+    print('PASS: JPEG assembly, RGB/HSL, sound synthesis, WAV and UI rendering (no hardware test).')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--ip', default='192.168.1.1', help='NE3 device IPv4')
+    parser.add_argument('--interface', default=None, help='macOS Wi-Fi interface; auto-detected by default')
+    parser.add_argument('--demo', action='store_true', help='use test colors instead of camera')
+    parser.add_argument('--self-test', action='store_true', help='test processing without GUI or camera')
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    cam = None if args.demo else Camera(args.ip,args.interface or wifi_interface())
+    roi, index, instrument = 25, 0, 'Flute'
+    gains = np.ones(3)
+    with tempfile.TemporaryDirectory(prefix='colorpipette-') as tmp:
+        player = Player(tmp)
+        try:
+            cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
+            cv2.resizeWindow(WINDOW,850,590)
+            if cam:
+                cam.start()
+            while True:
+                frame, timestamp = (demo_frame(index),time.monotonic()) if args.demo else cam.latest()
+                fresh = frame is not None and time.monotonic()-timestamp < 2
+                result = sample_color(frame,roi,gains) if fresh else None
+                status = 'DEMO MODE - no camera' if args.demo else cam.status
+                if not fresh and frame is not None:
+                    status = 'STALE VIDEO - '+status
+                cv2.imshow(WINDOW,render(frame,result,status,instrument,roi,not np.allclose(gains,1),args.demo))
+                key = cv2.waitKey(30) & 0xff
+                if key in (27,ord('q')) or cv2.getWindowProperty(WINDOW,cv2.WND_PROP_VISIBLE)<1:
+                    break
+                if key == 32 and result is not None:
+                    player.play(result[2],instrument)
+                    print('Sample RGB:',np.round(result[1]).astype(int),'HSL:',result[2])
+                elif key == ord('w') and result is not None:
+                    raw = result[0]
+                    if np.min(raw)<15 or np.max(raw)>250:
+                        print('White balance rejected: use a well-lit white reference without clipping.')
+                    else:
+                        gains = np.clip(np.mean(raw)/raw,.5,2)
+                        print('White balance gains:',gains)
+                elif key == ord('r'):
+                    gains = np.ones(3)
+                elif key in (ord('+'),ord('=')):
+                    roi = min(roi+10,151)
+                elif key in (ord('-'),ord('_')):
+                    roi = max(roi-10,5)
+                elif key in (ord('1'),ord('2'),ord('3')):
+                    instrument = ('Flute','Oboe','Clarinet')[key-ord('1')]
+                elif args.demo and key == ord('n'):
+                    index += 1
+        finally:
+            player.close()
+            if cam and cam.thread.is_alive():
+                cam.close()
+            cv2.destroyAllWindows()
+
+
+if __name__ == '__main__':
+    main()
